@@ -1,10 +1,27 @@
 
+import { useState } from "react";
 import "./App.css";
+import jobs from "./data/jobs";
+import JobCard from "./components/JobCard";
 
 function App() {
+  const [search, setSearch] = useState("");
+  const [category, setCategory] = useState("All");
+
+  const filteredJobs = jobs.filter((job) => {
+    const matchesSearch =
+      job.title.toLowerCase().includes(search.toLowerCase()) ||
+      job.company.toLowerCase().includes(search.toLowerCase()) ||
+      job.location.toLowerCase().includes(search.toLowerCase());
+
+    const matchesCategory =
+      category === "All" || job.category === category;
+
+    return matchesSearch && matchesCategory;
+  });
+
   return (
     <div className="app">
-      {/* Navbar */}
       <nav className="navbar">
         <h2 className="logo">Hirely<span>.</span></h2>
 
@@ -20,57 +37,47 @@ function App() {
         </div>
       </nav>
 
-      {/* Hero Section */}
-      <section className="hero">
-        <div className="hero-content">
-          <p className="tagline">YOUR CAREER STARTS HERE</p>
+      <section className="jobs-section" id="jobs">
+        <div className="jobs-heading">
+          <p className="tagline">FIND YOUR NEXT OPPORTUNITY</p>
+          <h1>Explore <span>Job Opportunities</span></h1>
+          <p>Find a role that matches your skills and ambitions.</p>
+        </div>
 
-          <h1>
-            Find your <span>dream job</span> today.
-          </h1>
+        <div className="filters">
+          <input
+            type="text"
+            placeholder="Search job title, company or location..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
 
-          <p className="description">
-            Discover thousands of job opportunities and connect
-            with companies that match your skills and ambitions.
-          </p>
+          <select
+            value={category}
+            onChange={(e) => setCategory(e.target.value)}
+          >
+            <option value="All">All Categories</option>
+            <option value="Frontend">Frontend</option>
+            <option value="Backend">Backend</option>
+            <option value="Full Stack">Full Stack</option>
+          </select>
+        </div>
 
-          <div className="search-box">
-            <input
-              type="text"
-              placeholder="Job title or keyword"
-            />
-            <input
-              type="text"
-              placeholder="Location"
-            />
-            <button>Search Jobs</button>
-          </div>
+        <div className="jobs-count">
+          Showing {filteredJobs.length} jobs
+        </div>
 
-          <p className="popular">
-            Popular: React Developer, UI Designer, Backend Developer
-          </p>
+        <div className="jobs-grid">
+          {filteredJobs.length > 0 ? (
+            filteredJobs.map((job) => (
+              <JobCard key={job.id} job={job} />
+            ))
+          ) : (
+            <p>No jobs found. Try another search.</p>
+          )}
         </div>
       </section>
 
-      {/* Stats Section */}
-      <section className="stats" id="jobs">
-        <div>
-          <h2>10K+</h2>
-          <p>Active Jobs</p>
-        </div>
-
-        <div>
-          <h2>5K+</h2>
-          <p>Companies</p>
-        </div>
-
-        <div>
-          <h2>20K+</h2>
-          <p>Job Seekers</p>
-        </div>
-      </section>
-
-      {/* Footer */}
       <footer>
         <h2>Hirely<span>.</span></h2>
         <p>Connecting talent with opportunity.</p>
@@ -80,3 +87,4 @@ function App() {
 }
 
 export default App;
+

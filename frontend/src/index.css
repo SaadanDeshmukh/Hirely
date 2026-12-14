@@ -109,3 +109,151 @@ code {
   padding: 4px 8px;
   background: var(--code-bg);
 }
+
+.jobs-section {
+  padding: 65px 8%;
+  min-height: 650px;
+  background: #fafaff;
+}
+
+.jobs-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.jobs-heading h1 {
+  font-size: 38px;
+  margin: 12px 0;
+}
+
+.jobs-heading h1 span {
+  color: #635bff;
+}
+
+.jobs-heading > p:last-child {
+  color: #777;
+}
+
+.filters {
+  display: flex;
+  gap: 15px;
+  max-width: 850px;
+  margin: 0 auto 25px;
+}
+
+.filters input,
+.filters select {
+  padding: 15px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: white;
+  font-size: 14px;
+}
+
+.filters input {
+  flex: 1;
+}
+
+.jobs-count {
+  margin: 25px 0 15px;
+  color: #666;
+  font-size: 14px;
+}
+
+.jobs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.job-card {
+  background: white;
+  padding: 23px;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  transition: 0.2s;
+}
+
+.job-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px #00000010;
+}
+
+.job-top,
+.job-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.company-logo {
+  width: 45px;
+  height: 45px;
+  display: grid;
+  place-items: center;
+  background: #eeedff;
+  color: #635bff;
+  border-radius: 10px;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.job-type,
+.category {
+  background: #f1f0ff;
+  color: #635bff;
+  padding: 7px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+.job-card h3 {
+  margin-top: 20px;
+  font-size: 19px;
+}
+
+.company-name {
+  color: #777;
+  margin: 7px 0 18px;
+}
+
+.job-details {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  font-size: 13px;
+  color: #666;
+}
+
+.job-description {
+  margin: 18px 0;
+  color: #777;
+  font-size: 13px;
+  line-height: 1.6;
+  min-height: 42px;
+}
+
+.apply-btn {
+  background: #635bff;
+  color: white;
+}
+
+@media (max-width: 900px) {
+  .jobs-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .jobs-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .filters {
+    flex-direction: column;
+  }
+
+  .jobs-heading h1 {
+    font-size: 28px;
+  }
+}
