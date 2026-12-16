@@ -9,10 +9,10 @@ dotenv.config({
 const express = require("express");
 const connectDB = require("./config/db");
 const authRoutes = require("./routes/authRoutes");
+const { protect } = require("./middleware/authMiddleware");
+const jobRoutes = require("./routes/jobRoutes");
+const applicationRoutes = require("./routes/applicationRoutes");
 
-console.log("Auth routes:", authRoutes);
-console.log("Auth routes type:", typeof authRoutes);
-console.log("Is router:", typeof authRoutes === "function");
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -20,15 +20,21 @@ const PORT = process.env.PORT || 5000;
 // Middleware
 app.use(express.json());
 
-console.log("authRoutes value:", authRoutes);
-console.log("authRoutes type:", typeof authRoutes);
-
 // Routes
 app.use("/api/auth", authRoutes);
+app.use("/api/jobs", jobRoutes);
+app.use("/api/applications", applicationRoutes);
 
-// Test route
 app.get("/", (req, res) => {
   res.send("Hirely API is running");
+});
+
+// Protected route
+app.get("/api/auth/me", protect, (req, res) => {
+  res.status(200).json({
+    message: "User profile fetched successfully",
+    user: req.user,
+  });
 });
 
 // Start server

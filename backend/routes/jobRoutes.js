@@ -1,0 +1,15 @@
+
+const express = require("express");
+const router = express.Router();
+
+const { createJob, getAllJobs } = require("../controllers/jobController");
+const { protect } = require("../middleware/authMiddleware");
+const { authorizeRoles } = require("../middleware/roleMiddleware");
+
+// Get all open jobs
+router.get("/", getAllJobs);
+
+// Create job (recruiter only)
+router.post("/", protect, authorizeRoles("recruiter"), createJob);
+
+module.exports = router;
