@@ -28,10 +28,30 @@ const userSchema = new mongoose.Schema(
       enum: ["candidate", "recruiter", "admin"],
       default: "candidate",
     },
+  
+
+  resume: {
+  url: {
+    type: String,
+    default: "",
   },
+  publicId: {
+    type: String,
+    default: "",
+  },
+  originalName: {
+    type: String,
+    default: "",
+  },
+},
+  },
+
   {
     timestamps: true,
   }
+
+
+ 
 );
 
 module.exports = mongoose.model("User", userSchema);
