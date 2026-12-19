@@ -23,6 +23,7 @@ function Home() {
           : response.data.jobs;
 
         setJobs(data || []);
+        console.log("Jobs received:", data);
       } catch (err) {
         console.error("Error fetching jobs:", err);
         setError("Failed to load jobs. Please try again.");
@@ -34,18 +35,20 @@ function Home() {
     fetchJobs();
   }, []);
 
-  const filteredJobs = jobs.filter((job) => {
-    const query = search.toLowerCase();
+ const filteredJobs = jobs.filter((job) => {
+  const matchesSearch =
+    job.title.toLowerCase().includes(search.toLowerCase()) ||
+    job.company.toLowerCase().includes(search.toLowerCase()) ||
+    job.location.toLowerCase().includes(search.toLowerCase()) ||
+    job.skills.some((skill) =>
+      skill.toLowerCase().includes(search.toLowerCase())
+    );
 
-    const matchesSearch =
-      (job.title || "").toLowerCase().includes(query) ||
-      (job.company || "").toLowerCase().includes(query) ||
-      (job.location || "").toLowerCase().includes(query);
+  const matchesCategory =
+    category === "All" || job.jobType === category;
 
-    const matchesCategory = category === "All" || job.category === category;
-
-    return matchesSearch && matchesCategory;
-  });
+  return matchesSearch && matchesCategory;
+});
 
   return (
     <div className="app">
@@ -89,14 +92,15 @@ function Home() {
           />
 
           <select
-            value={category}
-            onChange={(e) => setCategory(e.target.value)}
-          >
-            <option value="All">All Categories</option>
-            <option value="Frontend">Frontend</option>
-            <option value="Backend">Backend</option>
-            <option value="Full Stack">Full Stack</option>
-          </select>
+  value={category}
+  onChange={(e) => setCategory(e.target.value)}
+>
+  <option value="All">All Job Types</option>
+  <option value="Internship">Internship</option>
+  <option value="Full-time">Full-time</option>
+  <option value="Part-time">Part-time</option>
+  <option value="Contract">Contract</option>
+</select>
         </div>
 
         <div className="jobs-count">Showing {filteredJobs.length} jobs</div>

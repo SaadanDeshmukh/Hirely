@@ -1,5 +1,6 @@
 
 import { useAuth } from "../context/AuthContext";
+import { Link } from "react-router-dom";
 
 function CandidateDashboard() {
   const { user, logout } = useAuth();
@@ -18,15 +19,15 @@ function CandidateDashboard() {
           <p>Explore available job opportunities.</p>
         </div>
 
-        <div className="dashboard-card">
-          <h3>My Applications</h3>
-          <p>Track your submitted applications.</p>
-        </div>
+        <Link to="/my-applications" className="dashboard-card">
+        <h3>My Applications</h3>
+        <p>Track your job applications and status.</p>
+        </Link>
 
-        <div className="dashboard-card">
-          <h3>My Resume</h3>
-          <p>Manage your uploaded resume.</p>
-        </div>
+        <Link to="/my-resume" className="dashboard-card">
+        <h3>My Resume</h3>
+       <p>Upload, view and manage your resume.</p>
+       </Link>
       </div>
 
       <button onClick={logout}>Logout</button>
