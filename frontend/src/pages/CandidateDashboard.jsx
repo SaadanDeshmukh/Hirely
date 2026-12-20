@@ -14,20 +14,20 @@ function CandidateDashboard() {
       <p>Manage your job search from here.</p>
 
       <div className="dashboard-cards">
-        <div className="dashboard-card">
+        <Link to="/" className="dashboard-card">
           <h3>Browse Jobs</h3>
           <p>Explore available job opportunities.</p>
-        </div>
+        </Link>
 
         <Link to="/my-applications" className="dashboard-card">
-        <h3>My Applications</h3>
-        <p>Track your job applications and status.</p>
+          <h3>My Applications</h3>
+          <p>Track your job applications and status.</p>
         </Link>
 
         <Link to="/my-resume" className="dashboard-card">
-        <h3>My Resume</h3>
-       <p>Upload, view and manage your resume.</p>
-       </Link>
+          <h3>My Resume</h3>
+          <p>Upload, view and manage your resume.</p>
+        </Link>
       </div>
 
       <button onClick={logout}>Logout</button>

@@ -5,8 +5,9 @@ const router = express.Router();
 const {
   uploadResume,
   getMyResume,
+  viewMyResume,
   deleteMyResume,
-} = require("../controllers/resumeController");
+  } = require("../controllers/resumeController");
 
 const { protect } = require("../middleware/authMiddleware");
 const { authorizeRoles } = require("../middleware/roleMiddleware");
@@ -27,6 +28,14 @@ router.get(
   protect,
   authorizeRoles("candidate"),
   getMyResume
+);
+
+// Securely view my resume
+router.get(
+  "/view",
+  protect,
+  authorizeRoles("candidate"),
+  viewMyResume
 );
 
 // Delete my resume

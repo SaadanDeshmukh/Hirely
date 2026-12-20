@@ -8,6 +8,7 @@ function MyResume() {
   const [file, setFile] = useState(null);
   const [loading, setLoading] = useState(true);
   const [uploading, setUploading] = useState(false);
+  const [viewing, setViewing] = useState(false);
   const [message, setMessage] = useState("");
 
   const fetchResume = async () => {
@@ -18,7 +19,9 @@ function MyResume() {
       if (error.response?.status === 404) {
         setResume(null);
       } else {
-        setMessage("Failed to fetch resume.");
+        setMessage(
+          error.response?.data?.message || "Failed to fetch resume."
+        );
       }
     } finally {
       setLoading(false);
@@ -37,7 +40,10 @@ function MyResume() {
       return;
     }
 
-    if (file.type !== "application/pdf") {
+    if (
+      file.type !== "application/pdf" ||
+      !file.name.toLowerCase().endsWith(".pdf")
+    ) {
       setMessage("Only PDF files are allowed.");
       return;
     }
@@ -49,10 +55,7 @@ function MyResume() {
       setUploading(true);
       setMessage("");
 
-      const response = await API.post(
-        "/resumes/upload",
-        formData
-      );
+      const response = await API.post("/resumes/upload", formData);
 
       setResume(response.data.resume);
       setFile(null);
@@ -68,6 +71,39 @@ function MyResume() {
     }
   };
 
+  const handleViewResume = async () => {
+    const newTab = window.open("about:blank", "_blank");
+
+    try {
+      setViewing(true);
+      setMessage("");
+
+      const response = await API.get("/resumes/view");
+
+      if (!response.data.url) {
+        throw new Error("Resume URL was not returned.");
+      }
+
+      if (newTab) {
+        newTab.location.href = response.data.url;
+      } else {
+        window.location.href = response.data.url;
+      }
+    } catch (error) {
+      if (newTab) {
+        newTab.close();
+      }
+
+      setMessage(
+        error.response?.data?.message ||
+          error.message ||
+          "Failed to open resume."
+      );
+    } finally {
+      setViewing(false);
+    }
+  };
+
   const handleDelete = async () => {
     const confirmDelete = window.confirm(
       "Are you sure you want to delete your resume?"
@@ -77,7 +113,9 @@ function MyResume() {
 
     try {
       await API.delete("/resumes/my-resume");
+
       setResume(null);
+      setFile(null);
       setMessage("Resume deleted successfully!");
     } catch (error) {
       setMessage(
@@ -86,7 +124,9 @@ function MyResume() {
     }
   };
 
-  if (loading) return <p>Loading resume...</p>;
+  if (loading) {
+    return <p>Loading resume...</p>;
+  }
 
   return (
     <div className="my-resume-page">
@@ -98,15 +138,16 @@ function MyResume() {
       {resume && (
         <div className="resume-card">
           <h3>Current Resume</h3>
+
           <p>{resume.originalName}</p>
 
-          <a
-            href={resume.url}
-            target="_blank"
-            rel="noopener noreferrer"
+          <button
+            type="button"
+            onClick={handleViewResume}
+            disabled={viewing}
           >
-            View Resume
-          </a>
+            {viewing ? "Opening..." : "View Resume"}
+          </button>
 
           <button type="button" onClick={handleDelete}>
             Delete Resume
@@ -122,7 +163,14 @@ function MyResume() {
           name="resume"
           id="resume"
           accept=".pdf,application/pdf"
-          onChange={(e) => setFile(e.target.files[0] || null)}
+          onChange={(e) => {
+            const selectedFile = e.target.files?.[0] || null;
+
+            setFile(selectedFile);
+            setMessage(
+              selectedFile ? `Selected: ${selectedFile.name}` : ""
+            );
+          }}
         />
 
         <button type="submit" disabled={uploading}>

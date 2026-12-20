@@ -85,6 +85,38 @@ const getMyResume = async (req, res) => {
   }
 };
 
+const viewMyResume = async (req, res) => {
+  try {
+    const user = await User.findById(req.user._id).select("resume");
+
+    if (!user || !user.resume?.publicId) {
+      return res.status(404).json({
+        message: "No resume found",
+      });
+    }
+
+    const signedUrl = cloudinary.utils.private_download_url(
+      user.resume.publicId,
+      null,
+      {
+        resource_type: "raw",
+        type: "upload",
+        expires_at: Math.floor(Date.now() / 1000) + 300,
+      }
+    );
+
+    return res.status(200).json({
+      message: "Secure resume URL generated",
+      url: signedUrl,
+    });
+  } catch (error) {
+    return res.status(500).json({
+      message: "Failed to generate resume URL",
+      error: error.message,
+    });
+  }
+};
+
 const deleteMyResume = async (req, res) => {
   try {
     const user = await User.findById(req.user._id);
@@ -118,4 +150,4 @@ const deleteMyResume = async (req, res) => {
   }
 };
 
-module.exports = { uploadResume, getMyResume, deleteMyResume, };
+module.exports = { uploadResume, getMyResume, viewMyResume, deleteMyResume };

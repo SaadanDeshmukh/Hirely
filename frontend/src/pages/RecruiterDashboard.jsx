@@ -1,5 +1,6 @@
 
 import { useAuth } from "../context/AuthContext";
+import { Link } from "react-router-dom";
 
 function RecruiterDashboard() {
   const { user, logout } = useAuth();
@@ -13,10 +14,10 @@ function RecruiterDashboard() {
       <p>Manage your job postings and applicants.</p>
 
       <div className="dashboard-cards">
-        <div className="dashboard-card">
+        <Link to="/recruiter/post-job" className="dashboard-card">
           <h3>Post a Job</h3>
           <p>Create and publish new job opportunities.</p>
-        </div>
+        </Link>
 
         <div className="dashboard-card">
           <h3>My Job Listings</h3>

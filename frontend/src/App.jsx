@@ -10,6 +10,9 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import JobDetails from "./pages/JobDetails";
 import MyApplications from "./pages/MyApplications";
 import MyResume from "./pages/MyResume";
+import PostJob from "./pages/PostJob";
+import MyJobs from "./pages/MyJobs";
+
 
 function App() {
   return (
@@ -27,6 +30,10 @@ function App() {
 
         <Route path="/my-resume" element={<MyResume />} />
 
+        <Route path="/recruiter/post-job" element={<PostJob />}/>
+
+        <Route path="/recruiter/my-jobs" element={<MyJobs />} />
+
         <Route element={<ProtectedRoute allowedRoles={["candidate"]} />}>
           <Route
             path="/dashboard"
@@ -37,7 +44,10 @@ function App() {
         <Route element={<ProtectedRoute allowedRoles={["recruiter"]} />}>
           <Route
             path="/recruiter/dashboard"
-            element={<RecruiterDashboard />}
+            element={<RecruiterDashboard />} 
+          
+
+       
 
             
           />

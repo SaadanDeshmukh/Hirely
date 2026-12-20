@@ -2,9 +2,11 @@
 import { useState } from "react";
 import API from "../services/api";
 import { useAuth } from "../context/AuthContext";
+import { useNavigate } from "react-router-dom";
 
 function Login() {
   const { login } = useAuth();
+  const navigate = useNavigate();
 
   const [formData, setFormData] = useState({
     email: "",
@@ -31,7 +33,11 @@ function Login() {
 
       login(response.data.user, response.data.token);
 
-      setMessage("Login successful!");
+if (response.data.user.role === "recruiter") {
+  navigate("/recruiter/dashboard");
+} else {
+  navigate("/dashboard");
+}
     } catch (error) {
       setMessage(
         error.response?.data?.message || "Login failed"

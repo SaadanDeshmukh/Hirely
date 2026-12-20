@@ -52,12 +52,12 @@ const createJob = async (req, res) => {
       postedBy: req.user._id,
     });
 
-    res.status(201).json({
+    return res.status(201).json({
       message: "Job created successfully",
       job,
     });
   } catch (error) {
-    res.status(500).json({
+    return res.status(500).json({
       message: "Failed to create job",
       error: error.message,
     });
@@ -65,19 +65,12 @@ const createJob = async (req, res) => {
 };
 
 // Get all open jobs
-
 const getAllJobs = async (req, res) => {
   try {
-    const {
-      keyword,
-      location,
-      jobType,
-      skills,
-    } = req.query;
+    const { keyword, location, jobType, skills } = req.query;
 
-    let filter = { status: "open" };
+    const filter = { status: "open" };
 
-    // Search by title or company
     if (keyword) {
       filter.$or = [
         { title: { $regex: keyword, $options: "i" } },
@@ -85,7 +78,6 @@ const getAllJobs = async (req, res) => {
       ];
     }
 
-    // Filter by location
     if (location) {
       filter.location = {
         $regex: location,
@@ -93,17 +85,15 @@ const getAllJobs = async (req, res) => {
       };
     }
 
-    // Filter by job type
     if (jobType) {
       filter.jobType = jobType;
     }
 
-    // Filter by skills
     if (skills) {
-      const skillList = skills.split(",").map(skill => skill.trim());
+      const skillList = skills.split(",").map((skill) => skill.trim());
 
       filter.skills = {
-        $in: skillList.map(skill => new RegExp(skill, "i")),
+        $in: skillList.map((skill) => new RegExp(skill, "i")),
       };
     }
 
@@ -111,19 +101,20 @@ const getAllJobs = async (req, res) => {
       .populate("postedBy", "name email")
       .sort({ createdAt: -1 });
 
-    res.status(200).json({
+    return res.status(200).json({
       message: "Jobs fetched successfully",
       totalJobs: jobs.length,
       jobs,
     });
   } catch (error) {
-    res.status(500).json({
+    return res.status(500).json({
       message: "Failed to fetch jobs",
       error: error.message,
     });
   }
 };
 
+// Get a single job by ID
 const getJobById = async (req, res) => {
   try {
     const job = await Job.findById(req.params.id).populate(
@@ -137,22 +128,41 @@ const getJobById = async (req, res) => {
       });
     }
 
-    res.status(200).json({
+    return res.status(200).json({
       message: "Job fetched successfully",
       job,
     });
   } catch (error) {
-    res.status(500).json({
+    return res.status(500).json({
       message: "Error fetching job",
       error: error.message,
     });
   }
 };
 
+// Get jobs posted by the logged-in recruiter
+const getMyJobs = async (req, res) => {
+  try {
+    const jobs = await Job.find({
+      postedBy: req.user._id,
+    }).sort({ createdAt: -1 });
+
+    return res.status(200).json({
+      message: "Your jobs fetched successfully",
+      totalJobs: jobs.length,
+      jobs,
+    });
+  } catch (error) {
+    return res.status(500).json({
+      message: "Failed to fetch your jobs",
+      error: error.message,
+    });
+  }
+};
 
 module.exports = {
   createJob,
   getAllJobs,
   getJobById,
-
+  getMyJobs,
 };
