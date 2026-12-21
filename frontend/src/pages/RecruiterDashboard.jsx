@@ -19,10 +19,10 @@ function RecruiterDashboard() {
           <p>Create and publish new job opportunities.</p>
         </Link>
 
-        <div className="dashboard-card">
-          <h3>My Job Listings</h3>
-          <p>Manage your published jobs.</p>
-        </div>
+        <Link to="/recruiter/my-jobs" className="dashboard-card">
+        <h3>My Job Listings</h3>
+       <p>Manage your published jobs.</p>
+       </Link>
 
         <div className="dashboard-card">
           <h3>Applications</h3>

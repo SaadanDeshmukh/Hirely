@@ -158,11 +158,111 @@ const getMyJobs = async (req, res) => {
       error: error.message,
     });
   }
+};  
+
+
+// Update a job posted by the logged-in recruiter
+const updateJob = async (req, res) => {
+  try {
+    const job = await Job.findById(req.params.id);
+
+    if (!job) {
+      return res.status(404).json({
+        message: "Job not found",
+      });
+    }
+
+    // Verify job ownership
+    if (job.postedBy.toString() !== req.user._id.toString()) {
+      return res.status(403).json({
+        message: "You are not authorized to update this job",
+      });
+    }
+
+    const allowedFields = [
+      "title",
+      "company",
+      "location",
+      "description",
+      "salaryMin",
+      "salaryMax",
+      "jobType",
+      "experience",
+      "skills",
+      "status",
+    ];
+
+    allowedFields.forEach((field) => {
+      if (req.body[field] !== undefined) {
+        job[field] = req.body[field];
+      }
+    });
+
+    if (
+      job.salaryMin !== undefined &&
+      job.salaryMax !== undefined &&
+      job.salaryMin > job.salaryMax
+    ) {
+      return res.status(400).json({
+        message: "Minimum salary cannot exceed maximum salary",
+      });
+    }
+
+    await job.save();
+
+    return res.status(200).json({
+      message: "Job updated successfully",
+      job,
+    });
+  } catch (error) {
+    return res.status(500).json({
+      message: "Failed to update job",
+      error: error.message,
+    });
+  }
 };
+
+
+// Delete a job posted by the logged-in recruiter
+const deleteJob = async (req, res) => {
+  try {
+    const job = await Job.findById(req.params.id);
+
+    if (!job) {
+      return res.status(404).json({
+        message: "Job not found",
+      });
+    }
+
+    // Verify job ownership
+    if (job.postedBy.toString() !== req.user._id.toString()) {
+      return res.status(403).json({
+        message: "You are not authorized to delete this job",
+      });
+    }
+
+    await job.deleteOne();
+
+    return res.status(200).json({
+      message: "Job deleted successfully",
+    });
+  } catch (error) {
+    return res.status(500).json({
+      message: "Failed to delete job",
+      error: error.message,
+    });
+  }
+};
+
+
+
+
 
 module.exports = {
   createJob,
   getAllJobs,
   getJobById,
+  updateJob,
   getMyJobs,
+  deleteJob,
 };

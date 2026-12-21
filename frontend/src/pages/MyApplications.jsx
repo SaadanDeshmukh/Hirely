@@ -7,31 +7,39 @@ function MyApplications() {
   const [applications, setApplications] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [refreshing, setRefreshing] = useState(false);
+
+  const fetchApplications = async (isRefresh = false) => {
+    try {
+      if (isRefresh) {
+        setRefreshing(true);
+      } else {
+        setLoading(true);
+      }
+
+      setError("");
+
+      const response = await API.get("/applications/my-applications");
+
+      setApplications(response.data.applications || []);
+    } catch (err) {
+      setError(
+        err.response?.data?.message ||
+          "Failed to load applications."
+      );
+    } finally {
+      setLoading(false);
+      setRefreshing(false);
+    }
+  };
 
   useEffect(() => {
-    const fetchApplications = async () => {
-      try {
-        const response = await API.get("/applications/my-applications");
-
-        const data = Array.isArray(response.data)
-          ? response.data
-          : response.data.applications;
-
-        setApplications(data || []);
-      } catch (err) {
-        setError(
-          err.response?.data?.message || "Failed to load applications."
-        );
-      } finally {
-        setLoading(false);
-      }
-    };
-
     fetchApplications();
   }, []);
 
-  if (loading) return <p>Loading your applications...</p>;
-  if (error) return <p>{error}</p>;
+  if (loading) {
+    return <p>Loading your applications...</p>;
+  }
 
   return (
     <div className="my-applications">
@@ -39,7 +47,16 @@ function MyApplications() {
 
       <h1>My Applications</h1>
 
-      {applications.length === 0 ? (
+      <button
+        onClick={() => fetchApplications(true)}
+        disabled={refreshing}
+      >
+        {refreshing ? "Refreshing..." : "Refresh Applications"}
+      </button>
+
+      {error && <p>{error}</p>}
+
+      {!error && applications.length === 0 ? (
         <p>You haven't applied for any jobs yet.</p>
       ) : (
         applications.map((application) => (
@@ -61,13 +78,14 @@ function MyApplications() {
                 : "Not available"}
             </p>
 
-           <p>
-             Status:{" "}
-             <span className={`status-badge ${application.status.toLowerCase()}`}>
-             {application.status}
-             </span>
+            <p>
+              Status:{" "}
+              <span
+                className={`status-badge ${(application.status || "pending").toLowerCase()}`}
+              >
+                {application.status}
+              </span>
             </p>
-            
           </div>
         ))
       )}

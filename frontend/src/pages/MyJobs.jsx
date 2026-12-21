@@ -57,6 +57,14 @@ function MyJobs() {
                 Posted:{" "}
                 {new Date(job.createdAt).toLocaleDateString()}
               </p>
+
+              <Link
+             to={`/recruiter/jobs/${job._id}/applicants`}
+             >
+             View Applicants
+            </Link>
+
+            
             </div>
           ))}
         </div>
