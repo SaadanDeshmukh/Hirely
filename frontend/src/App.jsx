@@ -13,6 +13,7 @@ import MyResume from "./pages/MyResume";
 import PostJob from "./pages/PostJob";
 import MyJobs from "./pages/MyJobs";
 import JobApplicants from "./pages/JobApplicants";
+import EditJob from "./pages/EditJob";
 
 
 function App() {
@@ -29,6 +30,8 @@ function App() {
 
         <Route path="/my-applications" element={<MyApplications />}/>
 
+        <Route path="/recruiter/jobs/:id/edit" element={<EditJob />} />
+
         <Route path="/my-resume" element={<MyResume />} />
 
         <Route path="/recruiter/post-job" element={<PostJob />}/>
@@ -36,6 +39,7 @@ function App() {
         <Route path="/recruiter/my-jobs" element={<MyJobs />} />
 
         <Route path="/recruiter/jobs/:jobId/applicants" element={<JobApplicants />}
+        
 />
 
         <Route element={<ProtectedRoute allowedRoles={["candidate"]} />}>

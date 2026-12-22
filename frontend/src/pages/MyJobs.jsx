@@ -7,6 +7,7 @@ function MyJobs() {
   const [jobs, setJobs] = useState([]);
   const [loading, setLoading] = useState(true);
   const [message, setMessage] = useState("");
+  const [deletingId, setDeletingId] = useState(null);
 
   useEffect(() => {
     const fetchMyJobs = async () => {
@@ -20,11 +21,38 @@ function MyJobs() {
         );
       } finally {
         setLoading(false);
+        setDeletingId(null);
       }
     };
 
     fetchMyJobs();
   }, []);
+
+
+const handleDeleteJob = async (jobId) => {
+  const confirmDelete = window.confirm(
+    "Are you sure you want to delete this job?"
+  );
+
+  if (!confirmDelete) return;
+
+  setDeletingId(jobId);
+
+  try {
+    await API.delete(`/jobs/${jobId}`);
+
+    setJobs((prevJobs) =>
+      prevJobs.filter((job) => job._id !== jobId)
+    );
+
+    setMessage("Job deleted successfully!");
+  } catch (error) {
+    setMessage(
+      error.response?.data?.message || "Failed to delete job."
+    );
+  }
+};
+
 
   if (loading) {
     return <p>Loading your job listings...</p>;
@@ -58,11 +86,22 @@ function MyJobs() {
                 {new Date(job.createdAt).toLocaleDateString()}
               </p>
 
+              <Link to={`/recruiter/jobs/${job._id}/edit`}>
+               Edit Job
+              </Link>
+
               <Link
              to={`/recruiter/jobs/${job._id}/applicants`}
              >
              View Applicants
             </Link>
+
+           <button
+           onClick={() => handleDeleteJob(job._id)}
+          disabled={deletingId === job._id}
+          >
+         {deletingId === job._id ? "Deleting..." : "Delete Job"}
+          </button>
 
             
             </div>
