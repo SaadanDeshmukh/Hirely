@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import "../App.css";
@@ -10,20 +11,19 @@ function Home() {
   const [error, setError] = useState("");
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("All");
+  const [location, setLocation] = useState("");
+  const [sortBy, setSortBy] = useState("newest");
 
   useEffect(() => {
     const fetchJobs = async () => {
       try {
         const response = await API.get("/jobs");
-        console.log(response.data); // check the shape in the browser console, then delete this line
 
-        // Handles both API shapes: [...] or { jobs: [...] }
         const data = Array.isArray(response.data)
           ? response.data
           : response.data.jobs;
 
         setJobs(data || []);
-        console.log("Jobs received:", data);
       } catch (err) {
         console.error("Error fetching jobs:", err);
         setError("Failed to load jobs. Please try again.");
@@ -35,19 +35,44 @@ function Home() {
     fetchJobs();
   }, []);
 
- const filteredJobs = jobs.filter((job) => {
-  const matchesSearch =
-    job.title.toLowerCase().includes(search.toLowerCase()) ||
-    job.company.toLowerCase().includes(search.toLowerCase()) ||
-    job.location.toLowerCase().includes(search.toLowerCase()) ||
-    job.skills.some((skill) =>
-      skill.toLowerCase().includes(search.toLowerCase())
-    );
+  // Search and filter jobs
+  const filteredJobs = jobs.filter((job) => {
+    const searchText = search.toLowerCase().trim();
+    const locationText = location.toLowerCase().trim();
 
-  const matchesCategory =
-    category === "All" || job.jobType === category;
+   
 
-  return matchesSearch && matchesCategory;
+    const matchesSearch =
+      (job.title || "").toLowerCase().includes(searchText) ||
+      (job.company || "").toLowerCase().includes(searchText) ||
+      (job.skills || []).some((skill) =>
+        skill.toLowerCase().includes(searchText)
+      );
+
+    const matchesLocation = (job.location || "")
+      .toLowerCase()
+      .includes(locationText);
+
+    const matchesCategory =
+      category === "All" || job.jobType === category;
+
+    return matchesSearch && matchesLocation && matchesCategory;
+  });
+
+  const sortedJobs = [...filteredJobs].sort((a, b) => {
+  if (sortBy === "newest") {
+    return new Date(b.createdAt) - new Date(a.createdAt);
+  }
+
+  if (sortBy === "salary-low") {
+    return (a.salaryMin || 0) - (b.salaryMin || 0);
+  }
+
+  if (sortBy === "salary-high") {
+    return (b.salaryMax || 0) - (a.salaryMax || 0);
+  }
+
+  return 0;
 });
 
   return (
@@ -86,24 +111,54 @@ function Home() {
         <div className="filters">
           <input
             type="text"
-            placeholder="Search job title, company or location..."
+            placeholder="Search title, company or skills..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
+          <select
+             value={sortBy}
+              onChange={(e) => setSortBy(e.target.value)}
+             >
+              <option value="newest">Newest First</option>
+             <option value="salary-low">Lowest Salary</option>
+             <option value="salary-high">Highest Salary</option>
+            </select>
+          
+
+          <input
+            type="text"
+            placeholder="Filter by location..."
+            value={location}
+            onChange={(e) => setLocation(e.target.value)}
+          />
 
           <select
-  value={category}
-  onChange={(e) => setCategory(e.target.value)}
->
-  <option value="All">All Job Types</option>
-  <option value="Internship">Internship</option>
-  <option value="Full-time">Full-time</option>
-  <option value="Part-time">Part-time</option>
-  <option value="Contract">Contract</option>
-</select>
+            value={category}
+            onChange={(e) => setCategory(e.target.value)}
+          >
+            <option value="All">All Job Types</option>
+            <option value="Internship">Internship</option>
+            <option value="Full-time">Full-time</option>
+            <option value="Part-time">Part-time</option>
+            <option value="Contract">Contract</option>
+          </select>
         </div>
 
-        <div className="jobs-count">Showing {filteredJobs.length} jobs</div>
+        <button
+           type="button"
+           onClick={() => {
+             setSearch("");
+             setLocation("");
+             setCategory("All");
+             setSortBy("newest");
+            }}
+            >
+           Clear Filters & Reset Sorting
+           </button>
+
+        <div className="jobs-count">
+          Showing {filteredJobs.length} jobs
+        </div>
 
         <div className="jobs-grid">
           {loading ? (
@@ -111,7 +166,9 @@ function Home() {
           ) : error ? (
             <p>{error}</p>
           ) : filteredJobs.length > 0 ? (
-            filteredJobs.map((job) => <JobCard key={job._id} job={job} />)
+            sortedJobs.map((job) => (
+              <JobCard key={job._id} job={job} />
+            ))
           ) : (
             <p>No jobs found. Try another search.</p>
           )}
