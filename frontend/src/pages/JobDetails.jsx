@@ -80,8 +80,9 @@ function JobDetails() {
       </p>
 
       <h2>Job Description</h2>
-      <p>{job.description}</p>
-
+      <p style={{ whiteSpace: "pre-wrap" }}>
+  {job.description}
+</p>
       <h2>Required Skills</h2>
      {job.skills?.map((skill) => (
   <span key={skill}>{skill} </span>

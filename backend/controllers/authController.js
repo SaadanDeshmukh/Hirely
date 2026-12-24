@@ -6,7 +6,7 @@ const jwt = require("jsonwebtoken");
 // Register a new user
 const registerUser = async (req, res) => {
   try {
-    const { name, email, password, role } = req.body;
+    const { name, email, password, } = req.body;
 
     // Check required fields
     if (!name || !email || !password) {
@@ -22,14 +22,7 @@ const registerUser = async (req, res) => {
       });
     }
 
-    // Validate role
-    const allowedRoles = ["candidate", "recruiter"];
-
-    if (role && !allowedRoles.includes(role)) {
-      return res.status(400).json({
-        message: "Invalid role",
-      });
-    }
+    
 
     // Check if user already exists
     const existingUser = await User.findOne({
@@ -50,7 +43,7 @@ const registerUser = async (req, res) => {
       name,
       email,
       password: hashedPassword,
-      role: role || "candidate",
+      role: "candidate",
     });
 
     return res.status(201).json({

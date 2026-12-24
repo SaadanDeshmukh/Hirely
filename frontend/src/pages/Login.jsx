@@ -33,11 +33,15 @@ function Login() {
 
       login(response.data.user, response.data.token);
 
-if (response.data.user.role === "recruiter") {
-  navigate("/recruiter/dashboard");
-} else {
-  navigate("/dashboard");
-}
+     if (response.data.user.role === "admin") {
+     navigate("/admin/dashboard");
+    } else if (response.data.user.role === "recruiter") {
+     navigate("/recruiter/dashboard");
+       } else {
+        navigate("/dashboard");
+         }
+
+
     } catch (error) {
       setMessage(
         error.response?.data?.message || "Login failed"
