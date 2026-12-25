@@ -1,14 +1,30 @@
+
 const express = require("express");
 const router = express.Router();
 
-const { getAdminStats,  getAllUsers } = require("../controllers/adminController");
+const {
+  getAdminStats,
+  getAllUsers,
+  updateUserStatus,
+} = require("../controllers/adminController");
 
-const { protect, authorizeRoles } = require("../middleware/authMiddleware");
+const {
+  protect,
+  authorizeRoles,
+} = require("../middleware/authMiddleware");
 
 // Admin dashboard statistics
 router.get("/stats", protect, authorizeRoles("admin"), getAdminStats);
 
-// Get all users
+// Get all registered users
 router.get("/users", protect, authorizeRoles("admin"), getAllUsers);
+
+// Block or unblock a user
+router.patch(
+  "/users/:userId/status",
+  protect,
+  authorizeRoles("admin"),
+  updateUserStatus
+);
 
 module.exports = router;

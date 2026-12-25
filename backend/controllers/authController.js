@@ -105,6 +105,13 @@ const loginUser = async (req, res) => {
       });
     }
 
+    // Check whether the account is active
+    if (user.isActive === false) {
+     return res.status(403).json({
+       message: "Your account has been blocked. Please contact the administrator.",
+       });
+    }
+
     // Generate JWT
     const token = jwt.sign(
       { id: user._id, role: user.role },

@@ -29,6 +29,14 @@ const protect = async (req, res, next) => {
       });
     }
 
+
+    // Check whether the account is blocked
+    if (user.isActive === false) {
+      return res.status(403).json({
+       message: "Your account has been blocked. Please contact the administrator.",
+      });
+   }
+
     req.user = user;
     next();
   } catch (error) {

@@ -11,6 +11,7 @@ function AdminDashboard() {
   const [usersError, setUsersError] = useState("");
   const [searchTerm, setSearchTerm] = useState("");
   const [roleFilter, setRoleFilter] = useState("all");
+  const [selectedUser, setSelectedUser] = useState(null);
 
   useEffect(() => {
     const fetchDashboardData = async () => {
@@ -134,29 +135,88 @@ function AdminDashboard() {
                   <th>Email</th>
                   <th>Role</th>
                   <th>Joined</th>
+                  <th>Action</th>
                 </tr>
               </thead>
 
-              <tbody>
-                {filteredUsers.map((user) => (
-                  <tr key={user._id}>
-                    <td>{user.name}</td>
-                    <td>{user.email}</td>
-                    <td>
-                      <span className={`user-role ${user.role}`}>
-                        {user.role}
-                      </span>
-                    </td>
-                    <td>
-                      {new Date(user.createdAt).toLocaleDateString("en-IN")}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
+             <tbody>
+  {filteredUsers.map((user) => (
+    <tr key={user._id}>
+      <td>{user.name}</td>
+
+      <td>{user.email}</td>
+
+      <td>
+        <span className={`user-role ${user.role}`}>
+          {user.role}
+        </span>
+      </td>
+
+      <td>
+        {new Date(user.createdAt).toLocaleDateString("en-IN")}
+      </td>
+
+      <td>
+        <button
+            className="admin-view-btn"
+            onClick={() => setSelectedUser(user)}
+             >
+                  View Details
+            </button>
+            </td>
+            </tr>
+           ))}
+           </tbody>
             </table>
           </div>
         )}
       </section>
+
+      {selectedUser && (
+  <div
+    className="admin-modal-overlay"
+    onClick={() => setSelectedUser(null)}
+  >
+    <div
+      className="admin-modal"
+      onClick={(e) => e.stopPropagation()}
+    >
+      <div className="admin-modal-header">
+        <h2>User Details</h2>
+
+        <button
+          className="admin-modal-close"
+          onClick={() => setSelectedUser(null)}
+        >
+          &times;
+        </button>
+      </div>
+
+      <div className="admin-modal-body">
+        <p>
+          <strong>Name:</strong> {selectedUser.name}
+        </p>
+
+        <p>
+          <strong>Email:</strong> {selectedUser.email}
+        </p>
+
+        <p>
+          <strong>Role:</strong> {selectedUser.role}
+        </p>
+
+        <p>
+          <strong>Joined:</strong>{" "}
+          {new Date(selectedUser.createdAt).toLocaleDateString("en-IN")}
+        </p>
+
+        <p>
+          <strong>User ID:</strong> {selectedUser._id}
+        </p>
+      </div>
+    </div>
+  </div>
+)}
     </div>
   );
 }
