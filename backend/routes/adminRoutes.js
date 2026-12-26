@@ -6,6 +6,8 @@ const {
   getAdminStats,
   getAllUsers,
   updateUserStatus,
+  getAllJobs,
+  
 } = require("../controllers/adminController");
 
 const {
@@ -18,6 +20,8 @@ router.get("/stats", protect, authorizeRoles("admin"), getAdminStats);
 
 // Get all registered users
 router.get("/users", protect, authorizeRoles("admin"), getAllUsers);
+
+router.get("/jobs", protect, authorizeRoles("admin"), getAllJobs);
 
 // Block or unblock a user
 router.patch(

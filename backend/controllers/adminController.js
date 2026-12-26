@@ -58,6 +58,26 @@ const getAllUsers = async (req, res) => {
   }
 };
 
+const getAllJobs = async (req, res) => {
+  try {
+    const jobs = await Job.find()
+      .populate("postedBy", "name email")
+      .sort({ createdAt: -1 });
+
+    return res.status(200).json({
+      message: "Jobs fetched successfully",
+      totalJobs: jobs.length,
+      jobs,
+    });
+  } catch (error) {
+    console.error("Get all jobs error:", error.message);
+
+    return res.status(500).json({
+      message: "Server error while fetching jobs",
+    });
+  }
+};
+
 
 const updateUserStatus = async (req, res) => {
   try {
@@ -116,4 +136,4 @@ const updateUserStatus = async (req, res) => {
 };
 
 
-module.exports = { getAdminStats, getAllUsers, updateUserStatus };
+module.exports = { getAdminStats, getAllUsers, getAllJobs, updateUserStatus };

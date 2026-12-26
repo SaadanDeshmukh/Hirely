@@ -42,11 +42,11 @@ router.patch(
   updateJob
 );
 
-// Recruiter: Delete their own job
+// Recruiter and Admin: Delete jobs
 router.delete(
   "/:id",
   protect,
-  authorizeRoles("recruiter"),
+  authorizeRoles("recruiter", "admin"),
   deleteJob
 );
 

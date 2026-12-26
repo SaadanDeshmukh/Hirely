@@ -15,6 +15,7 @@ import MyJobs from "./pages/MyJobs";
 import JobApplicants from "./pages/JobApplicants";
 import EditJob from "./pages/EditJob";
 import AdminDashboard from "./pages/AdminDashboard";
+import AdminJobs from "./pages/AdminJobs";
 
 
 function App() {
@@ -39,9 +40,11 @@ function App() {
 
         <Route path="/recruiter/my-jobs" element={<MyJobs />} />
 
-        <Route path="/recruiter/jobs/:jobId/applicants" element={<JobApplicants />}
+        <Route path="/recruiter/jobs/:jobId/applicants" element={<JobApplicants />} />
+
+    
         
-/>
+
 
         /* Candidate Routes */
 <Route element={<ProtectedRoute allowedRoles={["candidate"]} />}>
@@ -61,10 +64,9 @@ function App() {
 
 /* Admin Routes */
 <Route element={<ProtectedRoute allowedRoles={["admin"]} />}>
-  <Route
-    path="/admin/dashboard"
-    element={<AdminDashboard />}
-  />
+  <Route path="/admin/dashboard" element={<AdminDashboard />} />
+
+  <Route path="/admin/jobs" element={<AdminJobs />} />
 </Route>
 
 

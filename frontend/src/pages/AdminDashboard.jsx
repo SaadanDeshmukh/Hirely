@@ -1,6 +1,8 @@
 
 import { useEffect, useState } from "react";
 import API from "../services/api";
+import { Link } from "react-router-dom";
+
 
 function AdminDashboard() {
   const [stats, setStats] = useState(null);
@@ -12,6 +14,12 @@ function AdminDashboard() {
   const [searchTerm, setSearchTerm] = useState("");
   const [roleFilter, setRoleFilter] = useState("all");
   const [selectedUser, setSelectedUser] = useState(null);
+  const [updatingUserId, setUpdatingUserId] = useState(null);
+  const [actionMessage, setActionMessage] = useState("");
+  const [statusFilter, setStatusFilter] = useState("all");
+  const [currentPage, setCurrentPage] = useState(1);
+   const usersPerPage = 10;
+  
 
   useEffect(() => {
     const fetchDashboardData = async () => {
@@ -39,6 +47,54 @@ function AdminDashboard() {
     fetchDashboardData();
   }, []);
 
+  const handleUserStatus = async (user) => {
+    const newStatus = user.isActive === false;
+    const action = newStatus ? "unblock" : "block";
+    
+
+    const confirmed = window.confirm(
+      `Are you sure you want to ${action} ${user.name}?`
+    );
+
+    if (!confirmed) return;
+
+    try {
+      setUpdatingUserId(user._id);
+      setActionMessage("");
+
+      const response = await API.patch(
+        `/admin/users/${user._id}/status`,
+        { isActive: newStatus }
+      );
+
+      setUsers((prevUsers) =>
+        prevUsers.map((item) =>
+          item._id === user._id
+            ? { ...item, isActive: newStatus }
+            : item
+        )
+      );
+
+      setCurrentPage(1);
+
+      if (selectedUser?._id === user._id) {
+        setSelectedUser((prev) => ({
+          ...prev,
+          isActive: newStatus,
+        }));
+      }
+
+      setActionMessage(response.data.message);
+    } catch (error) {
+      setActionMessage(
+        error.response?.data?.message ||
+          "Failed to update user status"
+      );
+    } finally {
+      setUpdatingUserId(null);
+    }
+  };
+
   if (loading) {
     return <h2>Loading admin dashboard...</h2>;
   }
@@ -55,16 +111,33 @@ function AdminDashboard() {
     { title: "Applications", value: stats.totalApplications },
   ];
 
-  const filteredUsers = users.filter((user) => {
-    const matchesSearch =
-      user.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      user.email.toLowerCase().includes(searchTerm.toLowerCase());
+   
+const filteredUsers = users.filter((user) => {
+  const matchesSearch =
+  (user.name || "").toLowerCase().includes(searchTerm.toLowerCase()) ||
+  (user.email || "").toLowerCase().includes(searchTerm.toLowerCase());
+  
+  const matchesRole =
+    roleFilter === "all" || user.role === roleFilter;
 
-    const matchesRole =
-      roleFilter === "all" || user.role === roleFilter;
+  const matchesStatus =
+    statusFilter === "all" ||
+    (statusFilter === "active" && user.isActive !== false) ||
+    (statusFilter === "blocked" && user.isActive === false);
 
-    return matchesSearch && matchesRole;
-  });
+  return matchesSearch && matchesRole && matchesStatus;
+});
+
+// Pagination logic - outside filter
+const totalPages = Math.ceil(filteredUsers.length / usersPerPage);
+
+const startIndex = (currentPage - 1) * usersPerPage;
+
+const paginatedUsers = filteredUsers.slice(
+  startIndex,
+  startIndex + usersPerPage
+);
+
 
   return (
     <div className="admin-dashboard">
@@ -74,6 +147,7 @@ function AdminDashboard() {
           <h1>Admin Dashboard</h1>
           <p>Welcome to Hirely Admin Panel.</p>
         </div>
+        <Link to="/admin/jobs">Manage Jobs</Link>
 
         <span className="admin-badge">Administrator</span>
       </header>
@@ -99,124 +173,201 @@ function AdminDashboard() {
           <span>Total: {users.length}</span>
         </div>
 
+        {actionMessage && (
+          <p className="admin-action-message">{actionMessage}</p>
+        )}
+
         {/* Search and Role Filter */}
         <div className="admin-user-controls">
           <input
             type="text"
             placeholder="Search by name or email..."
             value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
+            onChange={(e) => {setSearchTerm(e.target.value); setCurrentPage(1);}}
           />
 
           <select
             value={roleFilter}
-            onChange={(e) => setRoleFilter(e.target.value)}
+            onChange={(e) => {setRoleFilter(e.target.value); setCurrentPage(1);}}
           >
             <option value="all">All Roles</option>
             <option value="candidate">Candidates</option>
             <option value="recruiter">Recruiters</option>
             <option value="admin">Admins</option>
           </select>
+
+          <select
+            value={statusFilter}
+            onChange={(e) => {setStatusFilter(e.target.value); setCurrentPage(1);}}
+          >
+            <option value="all">All Statuses</option>
+            <option value="active">Active</option>
+            <option value="blocked">Blocked</option>
+          </select>
+
         </div>
 
         {/* Users Table */}
-        {usersLoading ? (
-          <p>Loading users...</p>
-        ) : usersError ? (
-          <p>{usersError}</p>
-        ) : filteredUsers.length === 0 ? (
-          <p>No matching users found.</p>
-        ) : (
-          <div className="admin-table-wrapper">
-            <table className="admin-users-table">
-              <thead>
-                <tr>
-                  <th>Name</th>
-                  <th>Email</th>
-                  <th>Role</th>
-                  <th>Joined</th>
-                  <th>Action</th>
-                </tr>
-              </thead>
+        
+{usersLoading ? (
+  <p>Loading users...</p>
+) : usersError ? (
+  <p>{usersError}</p>
+) : filteredUsers.length === 0 ? (
+  <p>No matching users found.</p>
+) : (
+  <>
+    <div className="admin-table-wrapper">
+      <table className="admin-users-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Status</th>
+            <th>Joined</th>
+            <th>Action</th>
+          </tr>
+        </thead>
 
-             <tbody>
-  {filteredUsers.map((user) => (
-    <tr key={user._id}>
-      <td>{user.name}</td>
+        <tbody>
+          {paginatedUsers.map((user) => (
+            <tr key={user._id}>
+              <td>{user.name}</td>
+              <td>{user.email}</td>
 
-      <td>{user.email}</td>
+              <td>
+                <span className={`user-role ${user.role}`}>
+                  {user.role}
+                </span>
+              </td>
 
-      <td>
-        <span className={`user-role ${user.role}`}>
-          {user.role}
-        </span>
-      </td>
+              <td>
+                <span
+                  className={`user-status ${
+                    user.isActive === false ? "blocked" : "active"
+                  }`}
+                >
+                  {user.isActive === false ? "Blocked" : "Active"}
+                </span>
+              </td>
 
-      <td>
-        {new Date(user.createdAt).toLocaleDateString("en-IN")}
-      </td>
+              <td>
+                {new Date(user.createdAt).toLocaleDateString("en-IN")}
+              </td>
 
-      <td>
-        <button
-            className="admin-view-btn"
-            onClick={() => setSelectedUser(user)}
-             >
+              <td>
+                <button
+                  className="admin-view-btn"
+                  onClick={() => setSelectedUser(user)}
+                >
                   View Details
-            </button>
-            </td>
-            </tr>
-           ))}
-           </tbody>
-            </table>
-          </div>
-        )}
-      </section>
+                </button>
 
-      {selectedUser && (
-  <div
-    className="admin-modal-overlay"
-    onClick={() => setSelectedUser(null)}
-  >
-    <div
-      className="admin-modal"
-      onClick={(e) => e.stopPropagation()}
-    >
-      <div className="admin-modal-header">
-        <h2>User Details</h2>
+                {user.role !== "admin" && (
+                  <button
+                    className="admin-status-btn"
+                    disabled={updatingUserId === user._id}
+                    onClick={() => handleUserStatus(user)}
+                  >
+                    {updatingUserId === user._id
+                      ? "Updating..."
+                      : user.isActive === false
+                      ? "Unblock"
+                      : "Block"}
+                  </button>
+                )}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <div className="admin-pagination">
+      <p>
+        Showing {startIndex + 1}–
+        {Math.min(startIndex + usersPerPage, filteredUsers.length)}
+        {" "}of {filteredUsers.length} users
+      </p>
+
+      <div>
+        <button
+          disabled={currentPage === 1}
+          onClick={() => setCurrentPage((prev) => prev - 1)}
+        >
+          Previous
+        </button>
+
+        <span>
+          Page {currentPage} of {totalPages}
+        </span>
 
         <button
-          className="admin-modal-close"
-          onClick={() => setSelectedUser(null)}
+          disabled={currentPage >= totalPages}
+          onClick={() => setCurrentPage((prev) => prev + 1)}
         >
-          &times;
+          Next
         </button>
       </div>
-
-      <div className="admin-modal-body">
-        <p>
-          <strong>Name:</strong> {selectedUser.name}
-        </p>
-
-        <p>
-          <strong>Email:</strong> {selectedUser.email}
-        </p>
-
-        <p>
-          <strong>Role:</strong> {selectedUser.role}
-        </p>
-
-        <p>
-          <strong>Joined:</strong>{" "}
-          {new Date(selectedUser.createdAt).toLocaleDateString("en-IN")}
-        </p>
-
-        <p>
-          <strong>User ID:</strong> {selectedUser._id}
-        </p>
-      </div>
     </div>
-  </div>
+  </>
 )}
+
+
+      </section>
+
+      {/* User Details Modal */}
+      {selectedUser && (
+        <div
+          className="admin-modal-overlay"
+          onClick={() => setSelectedUser(null)}
+        >
+          <div
+            className="admin-modal"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="admin-modal-header">
+              <h2>User Details</h2>
+
+              <button
+                className="admin-modal-close"
+                onClick={() => setSelectedUser(null)}
+              >
+                &times;
+              </button>
+            </div>
+
+            <div className="admin-modal-body">
+              <p>
+                <strong>Name:</strong> {selectedUser.name}
+              </p>
+
+              <p>
+                <strong>Email:</strong> {selectedUser.email}
+              </p>
+
+              <p>
+                <strong>Role:</strong> {selectedUser.role}
+              </p>
+
+              <p>
+                <strong>Status:</strong>{" "}
+                {selectedUser.isActive === false ? "Blocked" : "Active"}
+              </p>
+
+              <p>
+                <strong>Joined:</strong>{" "}
+                {new Date(selectedUser.createdAt).toLocaleDateString("en-IN")}
+              </p>
+
+              <p>
+                <strong>User ID:</strong> {selectedUser._id}
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

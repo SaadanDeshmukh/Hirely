@@ -223,7 +223,7 @@ const updateJob = async (req, res) => {
 };
 
 
-// Delete a job posted by the logged-in recruiter
+
 const deleteJob = async (req, res) => {
   try {
     const job = await Job.findById(req.params.id);
@@ -234,8 +234,12 @@ const deleteJob = async (req, res) => {
       });
     }
 
-    // Verify job ownership
-    if (job.postedBy.toString() !== req.user._id.toString()) {
+    // Only recruiters must pass the ownership check.
+    // Admins can delete any job.
+    if (
+      req.user.role === "recruiter" &&
+      job.postedBy.toString() !== req.user._id.toString()
+    ) {
       return res.status(403).json({
         message: "You are not authorized to delete this job",
       });
@@ -249,11 +253,9 @@ const deleteJob = async (req, res) => {
   } catch (error) {
     return res.status(500).json({
       message: "Failed to delete job",
-      error: error.message,
     });
   }
 };
-
 
 
 

@@ -434,3 +434,83 @@ footer p {
 .admin-modal-body strong {
   color: #1e293b;
 }
+
+.user-status {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.user-status.active {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.user-status.blocked {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.admin-status-btn {
+  padding: 7px 12px;
+  margin-left: 6px;
+  border: none;
+  border-radius: 6px;
+  background: #fee2e2;
+  color: #991b1b;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.admin-status-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.admin-status-btn:hover:not(:disabled) {
+  background: #fecaca;
+}
+
+.admin-pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.admin-pagination > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.admin-pagination button {
+  padding: 8px 14px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background: white;
+  cursor: pointer;
+}
+
+.admin-pagination button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.admin-delete-btn {
+  padding: 7px 13px;
+  border: none;
+  border-radius: 6px;
+  background: #fee2e2;
+  color: #991b1b;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.admin-delete-btn:hover {
+  background: #fecaca;
+}
