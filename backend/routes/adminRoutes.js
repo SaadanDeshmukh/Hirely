@@ -7,6 +7,7 @@ const {
   getAllUsers,
   updateUserStatus,
   getAllJobs,
+  updateJobStatus,
   
 } = require("../controllers/adminController");
 
@@ -29,6 +30,13 @@ router.patch(
   protect,
   authorizeRoles("admin"),
   updateUserStatus
+);
+
+router.patch(
+  "/jobs/:jobId/status",
+  protect,
+  authorizeRoles("admin"),
+  updateJobStatus
 );
 
 module.exports = router;

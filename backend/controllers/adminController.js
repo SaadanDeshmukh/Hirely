@@ -41,7 +41,7 @@ const getAdminStats = async (req, res) => {
 const getAllUsers = async (req, res) => {
   try {
     const users = await User.find()
-      .select("-password")
+      .select("-password -resume")
       .sort({ createdAt: -1 });
 
     return res.status(200).json({
@@ -74,6 +74,48 @@ const getAllJobs = async (req, res) => {
 
     return res.status(500).json({
       message: "Server error while fetching jobs",
+    });
+  }
+};
+
+// Update job status (Admin only)
+const updateJobStatus = async (req, res) => {
+  try {
+    const { jobId } = req.params;
+    const { status } = req.body;
+
+    if (!["open", "closed"].includes(status)) {
+      return res.status(400).json({
+        message: "Status must be open or closed",
+      });
+    }
+
+    if (!require("mongoose").Types.ObjectId.isValid(jobId)) {
+      return res.status(400).json({
+        message: "Invalid job ID",
+      });
+    }
+
+    const job = await Job.findById(jobId);
+
+    if (!job) {
+      return res.status(404).json({
+        message: "Job not found",
+      });
+    }
+
+    job.status = status;
+    await job.save();
+
+    return res.status(200).json({
+      message: `Job ${status} successfully`,
+      job,
+    });
+  } catch (error) {
+    console.error("Update job status error:", error.message);
+
+    return res.status(500).json({
+      message: "Server error while updating job status",
     });
   }
 };
@@ -136,4 +178,4 @@ const updateUserStatus = async (req, res) => {
 };
 
 
-module.exports = { getAdminStats, getAllUsers, getAllJobs, updateUserStatus };
+module.exports = { getAdminStats, getAllUsers, getAllJobs, updateUserStatus, updateJobStatus };

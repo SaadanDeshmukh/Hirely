@@ -138,6 +138,18 @@ const paginatedUsers = filteredUsers.slice(
   startIndex + usersPerPage
 );
 
+// Keep current page valid after filtering
+useEffect(() => {
+  const lastPage = Math.max(
+    1,
+    Math.ceil(filteredUsers.length / usersPerPage)
+  );
+
+  if (currentPage > lastPage) {
+    setCurrentPage(lastPage);
+  }
+}, [filteredUsers.length, currentPage]);
+
 
   return (
     <div className="admin-dashboard">
@@ -361,9 +373,8 @@ const paginatedUsers = filteredUsers.slice(
                 {new Date(selectedUser.createdAt).toLocaleDateString("en-IN")}
               </p>
 
-              <p>
-                <strong>User ID:</strong> {selectedUser._id}
-              </p>
+             
+              <p> <strong>User ID:</strong> {selectedUser._id}  </p>
             </div>
           </div>
         </div>
