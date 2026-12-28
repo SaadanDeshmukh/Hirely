@@ -559,3 +559,13 @@ footer p {
   background: #fee2e2;
   color: #991b1b;
 }
+
+.admin-action-message {
+  color: #166534;
+  background-color: #dcfce7;
+  border: 1px solid #86efac;
+  padding: 12px 16px;
+  margin: 12px 0;
+  border-radius: 8px;
+  font-weight: 600;
+}

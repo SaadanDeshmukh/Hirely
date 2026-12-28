@@ -20,9 +20,7 @@ function AdminJobs() {
         const response = await API.get("/admin/jobs");
         setJobs(response.data.jobs || []);
       } catch (error) {
-        setError(
-          error.response?.data?.message || "Failed to fetch jobs"
-        );
+        setError(error.response?.data?.message || "Failed to fetch jobs");
       } finally {
         setLoading(false);
       }
@@ -56,7 +54,7 @@ function AdminJobs() {
     startIndex + jobsPerPage
   );
 
-  // Keep current page valid after filtering or deleting
+  // Keep current page valid
   useEffect(() => {
     const lastPage = Math.max(
       1,
@@ -83,9 +81,36 @@ function AdminJobs() {
         prevJobs.filter((job) => job._id !== jobId)
       );
     } catch (error) {
-      alert(
-        error.response?.data?.message || "Failed to delete job"
+      alert(error.response?.data?.message || "Failed to delete job");
+    }
+  };
+
+  // Update job status
+  const handleJobStatus = async (jobId, currentStatus) => {
+    const newStatus = currentStatus === "open" ? "closed" : "open";
+
+    const confirmed = window.confirm(
+  "Are you sure you want to delete this job? This action cannot be undone."
+);
+
+    if (!confirmed) return;
+
+    try {
+      await API.patch(`/admin/jobs/${jobId}/status`, {
+        status: newStatus,
+      });
+
+      setJobs((prevJobs) =>
+        prevJobs.map((job) =>
+          job._id === jobId ? { ...job, status: newStatus } : job
+        )
       );
+
+      setSelectedJob((prev) =>
+        prev?._id === jobId ? { ...prev, status: newStatus } : prev
+      );
+    } catch (error) {
+      alert(error.response?.data?.message || "Failed to update job status");
     }
   };
 
@@ -130,7 +155,6 @@ function AdminJobs() {
         </select>
       </div>
 
-      {/* Jobs table and pagination */}
       {filteredJobs.length === 0 ? (
         <p>No Matching jobs found.</p>
       ) : (
@@ -158,38 +182,43 @@ function AdminJobs() {
                     <td>{job.location}</td>
                     <td>{job.postedBy?.name || "Unknown"}</td>
                     <td>{job.jobType}</td>
-                    <td>
-                     <span
-                     className={`admin-job-status ${
-                     job.status === "open" ? "status-open" : "status-closed" }`}
-                      >
-                    {job.status}
-                    </span>
 
-                    <button className="admin-view-btn"
-                    onClick={() => handleJobStatus(job._id, job.status)}
-                    >
-                   {job.status === "open" ? "Close" : "Reopen"}
-                   </button>
-                   </td>
+                    <td>
+                      <span
+                        className={`admin-job-status ${
+                          job.status === "open"
+                            ? "status-open"
+                            : "status-closed"
+                        }`}
+                      >
+                        {job.status}
+                      </span>
+
+                      <button
+                        className="admin-view-btn"
+                        onClick={() => handleJobStatus(job._id, job.status)}
+                      >
+                        {job.status === "open" ? "Close" : "Reopen"}
+                      </button>
+                    </td>
 
                     <td>
                       {job.createdAt
                         ? new Date(job.createdAt).toLocaleDateString()
                         : "N/A"}
                     </td>
+
                     <td>
                       <button
-                       className="admin-view-btn"
-                      onClick={() => setSelectedJob(job)}
-                        >
-                          View
-                     </button>
+                        className="admin-view-btn"
+                        onClick={() => setSelectedJob(job)}
+                      >
+                        View
+                      </button>
+
                       <button
                         className="admin-delete-btn"
-                        onClick={() =>
-                          handleDeleteJob(job._id, job.title)
-                        }
+                        onClick={() => handleDeleteJob(job._id, job.title)}
                       >
                         Delete
                       </button>
@@ -200,23 +229,18 @@ function AdminJobs() {
             </table>
           </div>
 
-          {/* Pagination controls */}
+          {/* Pagination */}
           <div className="admin-pagination">
             <span>
               Showing {startIndex + 1} -{" "}
-              {Math.min(
-                startIndex + jobsPerPage,
-                filteredJobs.length
-              )}{" "}
-              of {filteredJobs.length} jobs
+              {Math.min(startIndex + jobsPerPage, filteredJobs.length)} of{" "}
+              {filteredJobs.length} jobs
             </span>
 
             <div>
               <button
                 disabled={currentPage === 1}
-                onClick={() =>
-                  setCurrentPage((prev) => prev - 1)
-                }
+                onClick={() => setCurrentPage((prev) => prev - 1)}
               >
                 Previous
               </button>
@@ -227,102 +251,73 @@ function AdminJobs() {
 
               <button
                 disabled={currentPage >= totalPages}
-                onClick={() =>
-                  setCurrentPage((prev) => prev + 1)
-                }
+                onClick={() => setCurrentPage((prev) => prev + 1)}
               >
                 Next
               </button>
             </div>
           </div>
 
+          {/* Job Details Modal */}
           {selectedJob && (
-  <div
-    className="admin-modal-overlay"
-    onClick={() => setSelectedJob(null)}
-  >
-    <div
-      className="admin-modal"
-      onClick={(e) => e.stopPropagation()}
-    >
-      <div className="admin-modal-header">
-        <h2>Job Details</h2>
+            <div
+              className="admin-modal-overlay"
+              onClick={() => setSelectedJob(null)}
+            >
+              <div
+                className="admin-modal"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <div className="admin-modal-header">
+                  <h2>Job Details</h2>
 
-        <button
-          className="admin-modal-close"
-          onClick={() => setSelectedJob(null)}
-        >
-          &times;
-        </button>
-      </div>
+                  <button
+                    className="admin-modal-close"
+                    onClick={() => setSelectedJob(null)}
+                  >
+                    &times;
+                  </button>
+                </div>
 
-      <div className="admin-modal-body">
-        <p><strong>Title:</strong> {selectedJob.title}</p>
-        <p><strong>Company:</strong> {selectedJob.company}</p>
-        <p><strong>Location:</strong> {selectedJob.location}</p>
-        <p><strong>Recruiter:</strong> {selectedJob.postedBy?.name || "Unknown"}</p>
-        <p><strong>Job Type:</strong> {selectedJob.jobType}</p>
-        <p><strong>Experience:</strong> {selectedJob.experience || "Not specified"}</p>
-        <p><strong>Status:</strong> {selectedJob.status}</p>
-        <p><strong>Description:</strong> {selectedJob.description}</p>
-        <p>
-  <strong>Salary:</strong>{" "}
-  {selectedJob.salaryMin != null && selectedJob.salaryMax != null
-    ? `₹${selectedJob.salaryMin} - ₹${selectedJob.salaryMax}`
-    : "Not specified"}
-</p>
+                <div className="admin-modal-body">
+                  <p><strong>Title:</strong> {selectedJob.title}</p>
+                  <p><strong>Company:</strong> {selectedJob.company}</p>
+                  <p><strong>Location:</strong> {selectedJob.location}</p>
+                  <p><strong>Recruiter:</strong> {selectedJob.postedBy?.name || "Unknown"}</p>
+                  <p><strong>Job Type:</strong> {selectedJob.jobType}</p>
+                  <p><strong>Experience:</strong> {selectedJob.experience || "Not specified"}</p>
+                  <p><strong>Status:</strong> {selectedJob.status}</p>
+                  <p><strong>Description:</strong> {selectedJob.description}</p>
 
-<p>
-  <strong>Skills:</strong>{" "}
-  {selectedJob.skills?.length
-    ? selectedJob.skills.join(", ")
-    : "Not specified"}
-</p>
+                  <p>
+                    <strong>Salary:</strong>{" "}
+                    {selectedJob.salaryMin != null &&
+                    selectedJob.salaryMax != null
+                      ? `₹${selectedJob.salaryMin} - ₹${selectedJob.salaryMax}`
+                      : "Not specified"}
+                  </p>
 
-<p>
-  <strong>Posted On:</strong>{" "}
-  {selectedJob.createdAt
-    ? new Date(selectedJob.createdAt).toLocaleDateString()
-    : "Not available"}
-</p>
-      </div>
-    </div>
-  </div>
-)}
+                  <p>
+                    <strong>Skills:</strong>{" "}
+                    {selectedJob.skills?.length
+                      ? selectedJob.skills.join(", ")
+                      : "Not specified"}
+                  </p>
+
+                  <p>
+                    <strong>Posted On:</strong>{" "}
+                    {selectedJob.createdAt
+                      ? new Date(selectedJob.createdAt).toLocaleDateString()
+                      : "Not available"}
+                  </p>
+                </div>
+              </div>
+            </div>
+          )}
         </>
       )}
     </div>
   );
 }
-
-// Update job status
-const handleJobStatus = async (jobId, currentStatus) => {
-  const newStatus = currentStatus === "open" ? "closed" : "open";
-
-  try {
-    await API.patch(`/admin/jobs/${jobId}/status`, {
-      status: newStatus,
-    });
-
-    setJobs((prevJobs) =>
-      prevJobs.map((job) =>
-        job._id === jobId
-          ? { ...job, status: newStatus }
-          : job
-      )
-    );
-
-    setSelectedJob((prev) =>
-      prev?._id === jobId
-        ? { ...prev, status: newStatus }
-        : prev
-    );
-  } catch (error) {
-    alert(
-      error.response?.data?.message || "Failed to update job status"
-    );
-  }
-};
-  
 
 export default AdminJobs;

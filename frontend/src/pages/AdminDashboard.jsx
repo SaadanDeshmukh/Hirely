@@ -47,6 +47,8 @@ function AdminDashboard() {
     fetchDashboardData();
   }, []);
 
+  
+
   const handleUserStatus = async (user) => {
     const newStatus = user.isActive === false;
     const action = newStatus ? "unblock" : "block";
@@ -85,31 +87,22 @@ function AdminDashboard() {
       }
 
       setActionMessage(response.data.message);
+      setTimeout(() => {
+       setActionMessage("");
+          }, 3000);
     } catch (error) {
       setActionMessage(
         error.response?.data?.message ||
           "Failed to update user status"
       );
+
+       setTimeout(() => {
+       setActionMessage("");
+           }, 3000);
     } finally {
       setUpdatingUserId(null);
     }
   };
-
-  if (loading) {
-    return <h2>Loading admin dashboard...</h2>;
-  }
-
-  if (error) {
-    return <p>{error}</p>;
-  }
-
-  const cards = [
-    { title: "Total Users", value: stats.totalUsers },
-    { title: "Candidates", value: stats.totalCandidates },
-    { title: "Recruiters", value: stats.totalRecruiters },
-    { title: "Total Jobs", value: stats.totalJobs },
-    { title: "Applications", value: stats.totalApplications },
-  ];
 
    
 const filteredUsers = users.filter((user) => {
@@ -129,7 +122,10 @@ const filteredUsers = users.filter((user) => {
 });
 
 // Pagination logic - outside filter
-const totalPages = Math.ceil(filteredUsers.length / usersPerPage);
+const totalPages = Math.max(
+  1,
+  Math.ceil(filteredUsers.length / usersPerPage)
+);
 
 const startIndex = (currentPage - 1) * usersPerPage;
 
@@ -149,6 +145,23 @@ useEffect(() => {
     setCurrentPage(lastPage);
   }
 }, [filteredUsers.length, currentPage]);
+
+if (loading) {
+    return <h2>Loading admin dashboard...</h2>;
+  }
+
+  if (error) {
+    return <p>{error}</p>;
+  }
+
+   const cards = [
+    { title: "Total Users", value: stats.totalUsers },
+    { title: "Candidates", value: stats.totalCandidates },
+    { title: "Recruiters", value: stats.totalRecruiters },
+    { title: "Total Jobs", value: stats.totalJobs },
+    { title: "Applications", value: stats.totalApplications },
+  ];
+
 
 
   return (
@@ -186,7 +199,7 @@ useEffect(() => {
         </div>
 
         {actionMessage && (
-          <p className="admin-action-message">{actionMessage}</p>
+         <p className="admin-action-message">{actionMessage}</p>
         )}
 
         {/* Search and Role Filter */}
