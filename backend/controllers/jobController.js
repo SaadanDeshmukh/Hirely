@@ -1,5 +1,6 @@
 
 const Job = require("../models/Job");
+const AdminActivity = require("../models/AdminActivity");
 
 // Create a new job
 const createJob = async (req, res) => {
@@ -245,12 +246,25 @@ const deleteJob = async (req, res) => {
       });
     }
 
+    // Save activity before deleting the job.
+    if (req.user.role === "admin") {
+      await AdminActivity.create({
+        admin: req.user._id,
+        action: "JOB_DELETED",
+        targetType: "Job",
+        targetId: job._id,
+        description: `Job "${job.title}" was deleted by admin`,
+      });
+    }
+
     await job.deleteOne();
 
     return res.status(200).json({
       message: "Job deleted successfully",
     });
   } catch (error) {
+    console.error("Delete job error:", error.message);
+
     return res.status(500).json({
       message: "Failed to delete job",
     });

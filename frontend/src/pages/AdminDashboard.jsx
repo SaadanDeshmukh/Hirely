@@ -155,13 +155,27 @@ if (loading) {
   }
 
    const cards = [
-    { title: "Total Users", value: stats.totalUsers },
-    { title: "Candidates", value: stats.totalCandidates },
-    { title: "Recruiters", value: stats.totalRecruiters },
-    { title: "Total Jobs", value: stats.totalJobs },
-    { title: "Applications", value: stats.totalApplications },
-  ];
+  { title: "Total Users", value: stats.totalUsers },
+  { title: "Candidates", value: stats.totalCandidates },
+  { title: "Recruiters", value: stats.totalRecruiters },
+  { title: "Total Jobs", value: stats.totalJobs },
+  { title: "Open Jobs", value: stats.totalOpenJobs },
+  { title: "Closed Jobs", value: stats.totalClosedJobs },
+  { title: "Applications", value: stats.totalApplications },
+];
 
+const jobStatusData = [
+  { label: "Open Jobs", count: stats.totalOpenJobs || 0 },
+  { label: "Closed Jobs", count: stats.totalClosedJobs || 0 },
+];
+
+const applicationStatusData = [
+  { label: "Pending", count: stats.applicationStatusCounts?.Pending || 0 },
+  { label: "Reviewed", count: stats.applicationStatusCounts?.Reviewed || 0 },
+  { label: "Shortlisted", count: stats.applicationStatusCounts?.Shortlisted || 0 },
+  { label: "Rejected", count: stats.applicationStatusCounts?.Rejected || 0 },
+  { label: "Accepted", count: stats.applicationStatusCounts?.Accepted || 0 },
+];
 
 
   return (
@@ -177,15 +191,72 @@ if (loading) {
         <span className="admin-badge">Administrator</span>
       </header>
 
-      {/* Statistics */}
-      <section className="admin-stats-grid">
-        {cards.map((card) => (
-          <div className="admin-stat-card" key={card.title}>
-            <p>{card.title}</p>
-            <h2>{card.value}</h2>
-          </div>
-        ))}
-      </section>
+      {/* Analytics */}
+<section className="admin-analytics-grid">
+
+  {/* Job Status Analytics */}
+  <div className="admin-analytics-card">
+    <div className="admin-analytics-header">
+      <h2>Job Overview</h2>
+      <span>{stats.totalJobs} Total Jobs</span>
+    </div>
+
+    {jobStatusData.map((item) => (
+      <div className="analytics-bar-item" key={item.label}>
+        <div className="analytics-bar-info">
+          <span>{item.label}</span>
+          <strong>{item.count}</strong>
+        </div>
+
+        <div className="analytics-bar-track">
+          <div
+            className={`analytics-bar-fill ${
+              item.label === "Open Jobs" ? "open-bar" : "closed-bar"
+            }`}
+            style={{
+              width: `${
+                stats.totalJobs > 0
+                  ? (item.count / stats.totalJobs) * 100
+                  : 0
+              }%`,
+            }}
+          />
+        </div>
+      </div>
+    ))}
+  </div>
+
+  {/* Application Status Analytics */}
+  <div className="admin-analytics-card">
+    <div className="admin-analytics-header">
+      <h2>Application Overview</h2>
+      <span>{stats.totalApplications} Total</span>
+    </div>
+
+    {applicationStatusData.map((item) => (
+      <div className="analytics-bar-item" key={item.label}>
+        <div className="analytics-bar-info">
+          <span>{item.label}</span>
+          <strong>{item.count}</strong>
+        </div>
+
+        <div className="analytics-bar-track">
+          <div
+            className={`analytics-bar-fill application-${item.label.toLowerCase()}`}
+            style={{
+              width: `${
+                stats.totalApplications > 0
+                  ? (item.count / stats.totalApplications) * 100
+                  : 0
+              }%`,
+            }}
+          />
+        </div>
+      </div>
+    ))}
+  </div>
+
+</section>
 
       {/* User Management */}
       <section className="admin-users-section">

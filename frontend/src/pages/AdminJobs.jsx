@@ -71,6 +71,7 @@ function AdminJobs() {
     const confirmed = window.confirm(
       `Are you sure you want to delete "${jobTitle}"?`
     );
+    
 
     if (!confirmed) return;
 
@@ -89,12 +90,7 @@ function AdminJobs() {
   const handleJobStatus = async (jobId, currentStatus) => {
     const newStatus = currentStatus === "open" ? "closed" : "open";
 
-    const confirmed = window.confirm(
-  "Are you sure you want to delete this job? This action cannot be undone."
-);
-
-    if (!confirmed) return;
-
+   
     try {
       await API.patch(`/admin/jobs/${jobId}/status`, {
         status: newStatus,

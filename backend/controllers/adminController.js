@@ -1,8 +1,9 @@
 const User = require("../models/user");
 const Job = require("../models/Job");
+const AdminActivity = require("../models/AdminActivity");
 const Application = require("../models/Application");
 
-// Get admin dashboard statistics
+
 const getAdminStats = async (req, res) => {
   try {
     const [
@@ -10,14 +11,42 @@ const getAdminStats = async (req, res) => {
       totalCandidates,
       totalRecruiters,
       totalJobs,
+      totalOpenJobs,
+      totalClosedJobs,
       totalApplications,
+      applicationStatusResults,
     ] = await Promise.all([
       User.countDocuments(),
       User.countDocuments({ role: "candidate" }),
       User.countDocuments({ role: "recruiter" }),
       Job.countDocuments(),
+      Job.countDocuments({ status: "open" }),
+      Job.countDocuments({ status: "closed" }),
       Application.countDocuments(),
+
+      Application.aggregate([
+        {
+          $group: {
+            _id: "$status",
+            count: { $sum: 1 },
+          },
+        },
+      ]),
     ]);
+
+    const applicationStatusCounts = {
+      Pending: 0,
+      Reviewed: 0,
+      Shortlisted: 0,
+      Rejected: 0,
+      Accepted: 0,
+    };
+
+    applicationStatusResults.forEach((item) => {
+      if (item._id in applicationStatusCounts) {
+        applicationStatusCounts[item._id] = item.count;
+      }
+    });
 
     return res.status(200).json({
       message: "Admin statistics fetched successfully",
@@ -26,7 +55,10 @@ const getAdminStats = async (req, res) => {
         totalCandidates,
         totalRecruiters,
         totalJobs,
+        totalOpenJobs,
+        totalClosedJobs,
         totalApplications,
+        applicationStatusCounts,
       },
     });
   } catch (error) {
@@ -37,6 +69,7 @@ const getAdminStats = async (req, res) => {
     });
   }
 };
+
 
 const getAllUsers = async (req, res) => {
   try {
@@ -107,6 +140,16 @@ const updateJobStatus = async (req, res) => {
     job.status = status;
     await job.save();
 
+    await AdminActivity.create({
+  admin: req.user._id,
+  action: status === "closed" ? "JOB_CLOSED" : "JOB_REOPENED",
+  targetType: "Job",
+  targetId: job._id,
+  description: `Job "${job.title}" was ${
+    status === "closed" ? "closed" : "reopened"
+  } by admin`,
+  });
+
     return res.status(200).json({
       message: `Job ${status} successfully`,
       job,
@@ -156,6 +199,16 @@ const updateUserStatus = async (req, res) => {
     user.isActive = isActive;
     await user.save();
 
+    await AdminActivity.create({
+  admin: req.user._id,
+  action: isActive ? "USER_UNBLOCKED" : "USER_BLOCKED",
+  targetType: "User",
+  targetId: user._id,
+  description: `${user.name} was ${
+    isActive ? "unblocked" : "blocked"
+  } by admin`,
+});
+
     return res.status(200).json({
       message: isActive
         ? "User activated successfully"
@@ -177,5 +230,27 @@ const updateUserStatus = async (req, res) => {
   }
 };
 
+// Get recent admin activities
+const getAdminActivities = async (req, res) => {
+  try {
+    const activities = await AdminActivity.find()
+      .populate("admin", "name email")
+      .sort({ createdAt: -1 })
+      .limit(20);
 
-module.exports = { getAdminStats, getAllUsers, getAllJobs, updateUserStatus, updateJobStatus };
+    return res.status(200).json({
+      message: "Admin activities fetched successfully",
+      totalActivities: activities.length,
+      activities,
+    });
+  } catch (error) {
+    console.error("Get admin activities error:", error.message);
+
+    return res.status(500).json({
+      message: "Server error while fetching admin activities",
+    });
+  }
+};
+
+
+module.exports = { getAdminStats, getAllUsers, getAllJobs, updateUserStatus, updateJobStatus, getAdminActivities };

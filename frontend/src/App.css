@@ -569,3 +569,330 @@ footer p {
   border-radius: 8px;
   font-weight: 600;
 }
+
+
+/* ADMIN JOBS PAGE */
+
+
+.admin-jobs-page {
+  min-height: 100vh;
+  padding: 40px 6%;
+  background: #f7f8fc;
+}
+
+.admin-jobs-page .admin-header {
+  background: #ffffff;
+  padding: 28px;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  margin-bottom: 25px;
+}
+
+.admin-jobs-page .admin-header h1 {
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.admin-jobs-page .admin-header span {
+  background: #eeedff;
+  color: #635bff;
+  padding: 10px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.admin-jobs-page .admin-job-filters {
+  background: #ffffff;
+  padding: 18px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  margin-bottom: 22px;
+}
+
+.admin-jobs-page .admin-job-filters input,
+.admin-jobs-page .admin-job-filters select {
+  min-height: 44px;
+  background: #ffffff;
+  color: #172033;
+}
+
+.admin-jobs-page .admin-job-filters input:focus,
+.admin-jobs-page .admin-job-filters select:focus {
+  border-color: #635bff;
+  box-shadow: 0 0 0 3px rgba(99, 91, 255, 0.1);
+}
+
+.admin-jobs-page .admin-table-wrapper {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.03);
+}
+
+.admin-jobs-page .admin-users-table {
+  min-width: 1050px;
+}
+
+.admin-jobs-page .admin-users-table th {
+  padding: 17px 15px;
+  background: #f8fafc;
+  white-space: nowrap;
+}
+
+.admin-jobs-page .admin-users-table td {
+  padding: 16px 15px;
+  vertical-align: middle;
+}
+
+.admin-jobs-page .admin-users-table tbody tr {
+  transition: background 0.2s ease;
+}
+
+.admin-jobs-page .admin-users-table tbody tr:hover {
+  background: #f5f6ff;
+}
+
+.admin-jobs-page .admin-users-table td button {
+  margin: 5px 4px 5px 0;
+  white-space: nowrap;
+}
+
+.admin-jobs-page .admin-view-btn {
+  background: #635bff;
+}
+
+.admin-jobs-page .admin-view-btn:hover {
+  background: #5148e5;
+}
+
+.admin-jobs-page .admin-delete-btn {
+  padding: 8px 13px;
+}
+
+.admin-jobs-page .admin-pagination {
+  background: #ffffff;
+  padding: 18px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  margin-top: 18px;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.admin-jobs-page .admin-pagination button {
+  color: #334155;
+  transition: 0.2s ease;
+}
+
+.admin-jobs-page .admin-pagination button:not(:disabled):hover {
+  background: #eeedff;
+  border-color: #635bff;
+  color: #635bff;
+}
+
+/* Job details modal */
+
+.admin-jobs-page .admin-modal {
+  max-width: 600px;
+  max-height: 85vh;
+  overflow-y: auto;
+}
+
+.admin-jobs-page .admin-modal-body {
+  line-height: 1.6;
+}
+
+.admin-jobs-page .admin-modal-body p {
+  overflow-wrap: anywhere;
+}
+
+.admin-jobs-page .admin-modal-body p:last-child {
+  border-bottom: none;
+}
+
+/* Empty and loading states */
+
+.admin-jobs-page > p {
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  color: #64748b;
+}
+
+/* Responsive layout */
+
+@media (max-width: 768px) {
+  .admin-jobs-page {
+    padding: 25px 4%;
+  }
+
+  .admin-jobs-page .admin-header {
+    padding: 20px;
+  }
+
+  .admin-jobs-page .admin-header h1 {
+    font-size: 24px;
+  }
+
+  .admin-jobs-page .admin-job-filters {
+    flex-direction: column;
+  }
+
+  .admin-jobs-page .admin-job-filters input,
+  .admin-jobs-page .admin-job-filters select {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .admin-jobs-page .admin-pagination {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .admin-jobs-page .admin-pagination > div {
+    width: 100%;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+
+  .admin-jobs-page .admin-modal {
+    padding: 18px;
+    max-height: 90vh;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-jobs-page {
+    padding: 18px 3%;
+  }
+
+  .admin-jobs-page .admin-header h1 {
+    font-size: 21px;
+  }
+
+  .admin-jobs-page .admin-header span {
+    font-size: 12px;
+  }
+}
+
+
+/* ADMIN DASHBOARD ANALYTICS */
+
+.admin-analytics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 25px;
+}
+
+.admin-analytics-card {
+  background: #ffffff;
+  padding: 25px;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.03);
+}
+
+.admin-analytics-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.admin-analytics-header h2 {
+  font-size: 19px;
+  color: #172033;
+}
+
+.admin-analytics-header span {
+  font-size: 12px;
+  color: #635bff;
+  background: #eeedff;
+  padding: 7px 11px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.analytics-bar-item {
+  margin-bottom: 22px;
+}
+
+.analytics-bar-item:last-child {
+  margin-bottom: 0;
+}
+
+.analytics-bar-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 9px;
+  font-size: 14px;
+  color: #475569;
+}
+
+.analytics-bar-info strong {
+  color: #172033;
+}
+
+.analytics-bar-track {
+  height: 10px;
+  width: 100%;
+  background: #f1f5f9;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.analytics-bar-fill {
+  height: 100%;
+  border-radius: 20px;
+  transition: width 0.4s ease;
+}
+
+.open-bar {
+  background: #16a34a;
+}
+
+.closed-bar {
+  background: #ef4444;
+}
+
+.application-pending {
+  background: #f59e0b;
+}
+
+.application-reviewed {
+  background: #3b82f6;
+}
+
+.application-shortlisted {
+  background: #8b5cf6;
+}
+
+.application-rejected {
+  background: #ef4444;
+}
+
+.application-accepted {
+  background: #16a34a;
+}
+
+@media (max-width: 768px) {
+  .admin-analytics-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-analytics-card {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-analytics-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
