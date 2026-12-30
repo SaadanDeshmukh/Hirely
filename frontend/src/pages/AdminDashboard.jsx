@@ -7,6 +7,10 @@ import { Link } from "react-router-dom";
 function AdminDashboard() {
   const [stats, setStats] = useState(null);
   const [users, setUsers] = useState([]);
+  const [activities, setActivities] = useState([]);
+  const [activitiesLoading, setActivitiesLoading] = useState(true);
+  const [activitiesError, setActivitiesError] = useState("");
+  const [activityFilter, setActivityFilter] = useState("all");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [usersLoading, setUsersLoading] = useState(true);
@@ -19,18 +23,38 @@ function AdminDashboard() {
   const [statusFilter, setStatusFilter] = useState("all");
   const [currentPage, setCurrentPage] = useState(1);
    const usersPerPage = 10;
-  
+   const [activityPage, setActivityPage] = useState(1);
+   const activitiesPerPage = 5;
+
+   const fetchActivities = async () => {
+  try {
+    setActivitiesLoading(true);
+    setActivitiesError("");
+
+    const response = await API.get("/admin/activities");
+    setActivities(response.data.activities || []);
+  } catch (error) {
+    setActivitiesError(
+      error.response?.data?.message ||
+        "Failed to load admin activities"
+    );
+  } finally {
+    setActivitiesLoading(false);
+  }
+};
 
   useEffect(() => {
     const fetchDashboardData = async () => {
       try {
-        const [statsResponse, usersResponse] = await Promise.all([
+        const [statsResponse, usersResponse, activitiesResponse] = await Promise.all([
           API.get("/admin/stats"),
           API.get("/admin/users"),
+          API.get("/admin/activities"),
         ]);
 
         setStats(statsResponse.data.stats);
         setUsers(usersResponse.data.users);
+        setActivities(activitiesResponse.data.activities);
       } catch (error) {
         const message =
           error.response?.data?.message ||
@@ -38,16 +62,16 @@ function AdminDashboard() {
 
         setError(message);
         setUsersError(message);
+        setActivitiesError(message);
       } finally {
         setLoading(false);
         setUsersLoading(false);
+        setActivitiesLoading(false);
       }
     };
 
     fetchDashboardData();
   }, []);
-
-  
 
   const handleUserStatus = async (user) => {
     const newStatus = user.isActive === false;
@@ -87,6 +111,7 @@ function AdminDashboard() {
       }
 
       setActionMessage(response.data.message);
+      fetchActivities();
       setTimeout(() => {
        setActionMessage("");
           }, 3000);
@@ -155,7 +180,6 @@ if (loading) {
   }
 
    const cards = [
-  { title: "Total Users", value: stats.totalUsers },
   { title: "Candidates", value: stats.totalCandidates },
   { title: "Recruiters", value: stats.totalRecruiters },
   { title: "Total Jobs", value: stats.totalJobs },
@@ -176,6 +200,25 @@ const applicationStatusData = [
   { label: "Rejected", count: stats.applicationStatusCounts?.Rejected || 0 },
   { label: "Accepted", count: stats.applicationStatusCounts?.Accepted || 0 },
 ];
+
+const filteredActivities =
+  activityFilter === "all"
+    ? activities
+    : activities.filter(
+        (activity) => activity.action === activityFilter
+      );
+
+const totalActivityPages = Math.max(
+  1,
+  Math.ceil(filteredActivities.length / activitiesPerPage)
+);
+
+const activityStartIndex = (activityPage - 1) * activitiesPerPage;
+
+const paginatedActivities = filteredActivities.slice(
+  activityStartIndex,
+  activityStartIndex + activitiesPerPage
+);
 
 
   return (
@@ -257,6 +300,73 @@ const applicationStatusData = [
   </div>
 
 </section>
+
+  {/* Recent Admin Activity */}
+  <section className="admin-activity-section">
+  <div className="admin-section-header">
+    <div>
+      <h2>Recent Admin Activity</h2>
+      <p>Track important actions performed by administrators.</p>
+    </div>
+
+    <div className="admin-activity-controls">
+  <select
+    value={activityFilter}
+    onChange={(e) => {
+  setActivityFilter(e.target.value);
+  setActivityPage(1);
+}}
+  >
+    <option value="all">All Activities</option>
+    <option value="USER_BLOCKED">User Blocked</option>
+    <option value="USER_UNBLOCKED">User Unblocked</option>
+    <option value="JOB_CLOSED">Job Closed</option>
+    <option value="JOB_REOPENED">Job Reopened</option>
+    <option value="JOB_DELETED">Job Deleted</option>
+  </select>
+
+  <button
+    className="admin-view-btn"
+    onClick={fetchActivities}
+    disabled={activitiesLoading}
+  >
+    {activitiesLoading ? "Refreshing..." : "Refresh"}
+  </button>
+</div>
+  </div>
+
+  {activitiesLoading ? (
+    <p>Loading activities...</p>
+  ) : activitiesError ? (
+    <p>{activitiesError}</p>
+  ) : filteredActivities.length === 0 ? (
+    <p>No admin activities recorded yet.</p>
+  ) : (
+    <div className="admin-activity-list">
+      {paginatedActivities.map((activity) => (
+        <div className="admin-activity-item" key={activity._id}>
+          <div className="admin-activity-details">
+            <span
+              className={`activity-badge ${activity.action.toLowerCase()}`}
+            >
+              {activity.action.replaceAll("_", " ")}
+            </span>
+
+            <h3>{activity.description}</h3>
+
+            <p>
+              Admin: {activity.admin?.name || "Unknown"}
+            </p>
+          </div>
+
+          <span className="admin-activity-date">
+            {new Date(activity.createdAt).toLocaleString("en-IN")}
+          </span>
+        </div>
+      ))}
+    </div>
+  )}
+       </section>
 
       {/* User Management */}
       <section className="admin-users-section">

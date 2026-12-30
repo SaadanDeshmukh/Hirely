@@ -8,7 +8,7 @@ const {
   updateUserStatus,
   getAllJobs,
   updateJobStatus,
-  
+  getAdminActivities
 } = require("../controllers/adminController");
 
 const {
@@ -37,6 +37,14 @@ router.patch(
   protect,
   authorizeRoles("admin"),
   updateJobStatus
+);
+
+// Get recent admin activities
+router.get(
+  "/activities",
+  protect,
+  authorizeRoles("admin"),
+  getAdminActivities
 );
 
 module.exports = router;
