@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import "../App.css";
 import API from "../services/api";
 import JobCard from "../components/JobCard";
+import { useTheme } from "../context/ThemeContext";
 
 function Home() {
   const [jobs, setJobs] = useState([]);
@@ -13,6 +14,7 @@ function Home() {
   const [category, setCategory] = useState("All");
   const [location, setLocation] = useState("");
   const [sortBy, setSortBy] = useState("newest");
+  const { theme, toggleTheme } = useTheme();
 
   useEffect(() => {
     const fetchJobs = async () => {
@@ -89,6 +91,15 @@ function Home() {
         </div>
 
         <div className="nav-buttons">
+          <button
+          type="button"
+          className="theme-toggle"
+          onClick={toggleTheme}
+          aria-label="Toggle dark mode"
+          >
+          {theme === "light" ? "🌙 Dark" : "☀️ Light"}
+         </button>
+
           <Link to="/login">
             <button className="login-btn">Login</button>
           </Link>

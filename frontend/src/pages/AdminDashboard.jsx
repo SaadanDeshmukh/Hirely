@@ -2,6 +2,8 @@
 import { useEffect, useState } from "react";
 import API from "../services/api";
 import { Link } from "react-router-dom";
+import AnimatedNumber from "../components/AnimatedNumber";
+import DecodeText from "../components/DecodeText";
 
 
 function AdminDashboard() {
@@ -25,6 +27,7 @@ function AdminDashboard() {
    const usersPerPage = 10;
    const [activityPage, setActivityPage] = useState(1);
    const activitiesPerPage = 5;
+   
 
    const fetchActivities = async () => {
   try {
@@ -180,12 +183,12 @@ if (loading) {
   }
 
    const cards = [
-  { title: "Candidates", value: stats.totalCandidates },
-  { title: "Recruiters", value: stats.totalRecruiters },
-  { title: "Total Jobs", value: stats.totalJobs },
-  { title: "Open Jobs", value: stats.totalOpenJobs },
-  { title: "Closed Jobs", value: stats.totalClosedJobs },
-  { title: "Applications", value: stats.totalApplications },
+  { title: "Candidates", value: <AnimatedNumber value={stats.totalCandidates} /> },
+  { title: "Recruiters", value: <AnimatedNumber value={stats.totalRecruiters} /> },
+  { title: "Total Jobs", value: <AnimatedNumber value={stats.totalJobs} /> },
+  { title: "Open Jobs", value: <AnimatedNumber value={stats.totalOpenJobs} /> },
+  { title: "Closed Jobs", value: <AnimatedNumber value={stats.totalClosedJobs} /> },
+  { title: "Applications", value: <AnimatedNumber value={stats.totalApplications} /> },
 ];
 
 const jobStatusData = [
@@ -226,7 +229,7 @@ const paginatedActivities = filteredActivities.slice(
       {/* Header */}
       <header className="admin-header">
         <div>
-          <h1>Admin Dashboard</h1>
+         <h1> <DecodeText text="Admin Dashboard" duration={1200} /> </h1>
           <p>Welcome to Hirely Admin Panel.</p>
         </div>
         <Link to="/admin/jobs">Manage Jobs</Link>

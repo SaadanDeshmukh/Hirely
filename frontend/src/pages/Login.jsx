@@ -1,8 +1,8 @@
 
 import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import API from "../services/api";
 import { useAuth } from "../context/AuthContext";
-import { useNavigate } from "react-router-dom";
 
 function Login() {
   const { login } = useAuth();
@@ -15,6 +15,7 @@ function Login() {
 
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   const handleChange = (e) => {
     setFormData({
@@ -33,18 +34,16 @@ function Login() {
 
       login(response.data.user, response.data.token);
 
-     if (response.data.user.role === "admin") {
-     navigate("/admin/dashboard");
-    } else if (response.data.user.role === "recruiter") {
-     navigate("/recruiter/dashboard");
-       } else {
+      if (response.data.user.role === "admin") {
+        navigate("/admin/dashboard");
+      } else if (response.data.user.role === "recruiter") {
+        navigate("/recruiter/dashboard");
+      } else {
         navigate("/dashboard");
-         }
-
-
+      }
     } catch (error) {
       setMessage(
-        error.response?.data?.message || "Login failed"
+        error.response?.data?.message || "Login failed. Please try again."
       );
     } finally {
       setLoading(false);
@@ -52,34 +51,119 @@ function Login() {
   };
 
   return (
-    <div className="auth-container">
-      <h2>Welcome back to Hirely</h2>
+    <div className="auth-page">
+      <div className="auth-decoration auth-decoration-one"></div>
+      <div className="auth-decoration auth-decoration-two"></div>
 
-      <form onSubmit={handleSubmit}>
-        <input
-          type="email"
-          name="email"
-          placeholder="Email address"
-          value={formData.email}
-          onChange={handleChange}
-          required
-        />
+      <Link to="/" className="auth-brand">
+        Hirely<span>.</span>
+      </Link>
 
-        <input
-          type="password"
-          name="password"
-          placeholder="Password"
-          value={formData.password}
-          onChange={handleChange}
-          required
-        />
+      <div className="auth-layout">
+        <div className="auth-info">
+          <span className="auth-eyebrow">YOUR NEXT CHAPTER STARTS HERE</span>
 
-        <button type="submit" disabled={loading}>
-          {loading ? "Logging in..." : "Login"}
-        </button>
-      </form>
+          <h1>
+            Your career.
+            <br />
+            Your <span>next move.</span>
+          </h1>
 
-      {message && <p>{message}</p>}
+          <p>
+            Discover opportunities, connect with employers and take the next
+            step towards building your future.
+          </p>
+
+          <div className="auth-feature-list">
+            <div>✓ Discover relevant job opportunities</div>
+            <div>✓ Track your applications</div>
+            <div>✓ Build your professional future</div>
+          </div>
+
+          <div className="auth-info-footer">
+            Find opportunities. Build possibilities.
+          </div>
+        </div>
+
+        <div className="auth-card">
+          <div className="auth-card-icon">✦</div>
+
+          <span className="auth-card-label">WELCOME BACK</span>
+          <h2>Sign in to Hirely</h2>
+          <p className="auth-subtitle">
+            Enter your details to access your account.
+          </p>
+
+          <form onSubmit={handleSubmit}>
+            <div className="auth-field">
+              <label htmlFor="login-email">Email address</label>
+              <input
+                id="login-email"
+                type="email"
+                name="email"
+                placeholder="you@example.com"
+                value={formData.email}
+                onChange={handleChange}
+                autoComplete="email"
+                required
+              />
+            </div>
+
+            <div className="auth-field">
+              <label htmlFor="login-password">Password</label>
+
+              <div className="auth-password-wrapper">
+                <input
+                  id="login-password"
+                  type={showPassword ? "text" : "password"}
+                  name="password"
+                  placeholder="Enter your password"
+                  value={formData.password}
+                  onChange={handleChange}
+                  autoComplete="current-password"
+                  required
+                />
+
+                <button
+                  type="button"
+                  className="auth-password-toggle"
+                  onClick={() => setShowPassword(!showPassword)}
+                >
+                  {showPassword ? "Hide" : "Show"}
+                </button>
+              </div>
+            </div>
+
+            {message && (
+              <div className="auth-message auth-error" role="alert">
+                {message}
+              </div>
+            )}
+
+            <button
+              type="submit"
+              className="auth-submit"
+              disabled={loading}
+            >
+              {loading ? "Signing in..." : "Sign in to your account"}
+              {!loading && <span>→</span>}
+            </button>
+          </form>
+
+          <div className="auth-switch">
+            Don't have an account?
+            <Link to="/register">Create account</Link>
+          </div>
+
+          <Link to="/" className="auth-back-home">
+            ← Back to home
+          </Link>
+        </div>
+      </div>
+
+      <p className="auth-copyright">
+        © {new Date().getFullYear()} Hirely. All rights reserved.
+      </p>
     </div>
   );
 }
