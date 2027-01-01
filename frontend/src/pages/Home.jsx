@@ -5,6 +5,7 @@ import "../App.css";
 import API from "../services/api";
 import JobCard from "../components/JobCard";
 import { useTheme } from "../context/ThemeContext";
+import JobCardSkeleton from "../components/JobCardSkeleton";
 
 function Home() {
   const [jobs, setJobs] = useState([]);
@@ -15,6 +16,7 @@ function Home() {
   const [location, setLocation] = useState("");
   const [sortBy, setSortBy] = useState("newest");
   const { theme, toggleTheme } = useTheme();
+  const [debouncedSearch, setDebouncedSearch] = useState("");
 
   useEffect(() => {
     const fetchJobs = async () => {
@@ -37,9 +39,17 @@ function Home() {
     fetchJobs();
   }, []);
 
+  useEffect(() => {
+     const timer = setTimeout(() => {
+     setDebouncedSearch(search);
+     }, 300);
+
+     return () => clearTimeout(timer);
+   }, [search]);
+
   // Search and filter jobs
   const filteredJobs = jobs.filter((job) => {
-    const searchText = search.toLowerCase().trim();
+    const searchText = debouncedSearch.toLowerCase().trim();
     const locationText = location.toLowerCase().trim();
 
    
@@ -108,6 +118,7 @@ function Home() {
             <button className="signup-btn">Sign Up</button>
           </Link>
         </div>
+        
       </nav>
 
       <section className="jobs-section" id="jobs">
@@ -168,23 +179,47 @@ function Home() {
            </button>
 
         <div className="jobs-count">
-          Showing {filteredJobs.length} jobs
-        </div>
+        Showing {sortedJobs.length} of {jobs.length} jobs
+        </div> 
 
-        <div className="jobs-grid">
-          {loading ? (
-            <p>Loading jobs...</p>
-          ) : error ? (
-            <p>{error}</p>
-          ) : filteredJobs.length > 0 ? (
-            sortedJobs.map((job) => (
-              <JobCard key={job._id} job={job} />
-            ))
-          ) : (
-            <p>No jobs found. Try another search.</p>
-          )}
-        </div>
-      </section>
+      <div className="jobs-grid">
+  {loading ? (
+    Array.from({ length: 6 }).map((_, index) => (
+      <JobCardSkeleton key={index} />
+    ))
+  ) : error ? (
+    <div className="jobs-empty-state">
+      <h3>Unable to load jobs</h3>
+      <p>{error}</p>
+    </div>
+  ) : sortedJobs.length > 0 ? (
+    sortedJobs.map((job) => (
+      <JobCard key={job._id} job={job} />
+    ))
+  ) : (
+    <div className="jobs-empty-state">
+      <div className="empty-state-icon">🔍</div>
+      <h3>No jobs found</h3>
+      <p>
+        No jobs match your current search or filters.
+        Try changing your search criteria.
+      </p>
+      <button
+        type="button"
+        className="clear-filters-btn"
+        onClick={() => {
+          setSearch("");
+          setLocation("");
+          setCategory("All");
+          setSortBy("newest");
+        }}
+      >
+        Clear Filters
+      </button>
+    </div>
+  )}
+</div>
+</section>
     </div>
   );
 }

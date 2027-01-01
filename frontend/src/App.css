@@ -1,49 +1,54 @@
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+/* =========================================
+   HIRELY — GLOBAL COMPONENT STYLES
+========================================= */
 
-body {
-  font-family: Arial, sans-serif;
-  color: #172033;
-  background: #ffffff;
-}
+/* NAVBAR */
 
 .navbar {
+  position: relative;
+  z-index: 50;
   height: 80px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 0 8%;
-  border-bottom: 1px solid #eeeeee;
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border-color);
 }
 
 .logo,
 footer h2 {
   font-size: 28px;
-  color: #172033;
+  font-weight: 800;
+  color: var(--text-primary);
 }
 
 .logo span,
 footer span {
-  color: #635bff;
+  color: var(--accent);
 }
 
 .nav-links {
   display: flex;
+  align-items: center;
   gap: 35px;
 }
 
 .nav-links a {
-  text-decoration: none;
-  color: #555;
+  color: var(--text-secondary);
   font-size: 15px;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: var(--accent);
 }
 
 .nav-buttons {
   display: flex;
+  align-items: center;
   gap: 12px;
 }
 
@@ -56,15 +61,41 @@ button {
 }
 
 .login-btn {
-  background: white;
-  color: #172033;
+  background: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
 }
 
 .signup-btn,
 .search-box button {
-  background: #635bff;
-  color: white;
+  background: var(--accent);
+  color: #ffffff;
 }
+
+.signup-btn:hover,
+.search-box button:hover {
+  background: var(--accent-hover);
+}
+
+/* THEME TOGGLE */
+
+.theme-toggle {
+  padding: 10px 16px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.theme-toggle:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+/* HERO */
 
 .hero {
   min-height: 540px;
@@ -73,33 +104,35 @@ button {
   justify-content: center;
   text-align: center;
   padding: 70px 8%;
-  background: #f7f7ff;
+  background: var(--bg-secondary);
 }
 
 .hero-content {
+  width: 100%;
   max-width: 900px;
 }
 
 .tagline {
-  color: #635bff;
-  font-weight: bold;
+  color: var(--accent);
+  font-weight: 700;
   font-size: 13px;
   letter-spacing: 2px;
   margin-bottom: 20px;
 }
 
 .hero h1 {
-  font-size: 58px;
+  font-size: clamp(38px, 6vw, 58px);
   line-height: 1.15;
   margin-bottom: 20px;
+  color: var(--text-primary);
 }
 
 .hero h1 span {
-  color: #635bff;
+  color: var(--accent);
 }
 
 .description {
-  color: #667085;
+  color: var(--text-secondary);
   line-height: 1.7;
   max-width: 600px;
   margin: 0 auto 30px;
@@ -109,114 +142,79 @@ button {
   display: flex;
   gap: 10px;
   padding: 10px;
-  background: white;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
   border-radius: 10px;
-  box-shadow: 0 5px 25px #00000010;
+  box-shadow: var(--shadow-md);
 }
 
 .search-box input {
   flex: 1;
   min-width: 0;
   padding: 15px;
-  border: 1px solid #eeeeee;
+  border: 1px solid var(--border-color);
   border-radius: 6px;
   outline: none;
+  background: var(--input-bg);
+  color: var(--text-primary);
+}
+
+.search-box input:focus {
+  border-color: var(--accent);
 }
 
 .popular {
-  color: #777;
+  color: var(--text-secondary);
   font-size: 12px;
   margin-top: 20px;
 }
 
+/* STATS */
+
 .stats {
   display: flex;
   justify-content: center;
+  flex-wrap: wrap;
   gap: 120px;
   padding: 55px 20px;
   text-align: center;
+  background: var(--bg-primary);
 }
 
 .stats h2 {
-  color: #635bff;
+  color: var(--accent);
   font-size: 30px;
   margin-bottom: 8px;
 }
 
 .stats p {
-  color: #777;
+  color: var(--text-secondary);
   font-size: 14px;
 }
+
+/* FOOTER */
 
 footer {
   text-align: center;
   padding: 35px;
-  border-top: 1px solid #eeeeee;
+  border-top: 1px solid var(--border-color);
+  background: var(--bg-card);
 }
 
 footer p {
-  color: #777;
+  color: var(--text-secondary);
   margin-top: 10px;
 }
 
-@media (max-width: 700px) {
-  .navbar {
-    padding: 15px 5%;
-    height: auto;
-    flex-wrap: wrap;
-    gap: 15px;
-  }
-
-  .nav-links {
-    display: none;
-  }
-
-  .hero h1 {
-    font-size: 38px;
-  }
-
-  .search-box {
-    flex-direction: column;
-  }
-
-  .stats {
-    gap: 30px;
-    flex-wrap: wrap;
-  }
-}
- 
-.admin-stats-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 20px;
-  margin-top: 30px;
-}
-
-.admin-stat-card {
-  background: #ffffff;
-  padding: 24px;
-  border-radius: 12px;
-  border: 1px solid #e5e7eb;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-}
-
-.admin-stat-card h3 {
-  font-size: 16px;
-  color: #64748b;
-  margin-bottom: 12px;
-}
-
-.admin-stat-card h2 {
-  font-size: 30px;
-  color: #1e293b;
-  margin: 0;
-}
-
+/* =========================================
+   ADMIN DASHBOARD
+========================================= */
 
 .admin-dashboard {
   min-height: 100vh;
   padding: 45px 8%;
-  background: #f7f8fc;
+  background: var(--bg-primary);
+  color: var(--text-primary);
 }
 
 .admin-header {
@@ -230,60 +228,74 @@ footer p {
 
 .admin-header h1 {
   font-size: 32px;
-  color: #172033;
+  color: var(--text-primary);
   margin-bottom: 8px;
 }
 
 .admin-header p {
-  color: #667085;
+  color: var(--text-secondary);
 }
 
 .admin-badge {
-  background: #eeedff;
-  color: #635bff;
+  background: var(--accent-soft);
+  color: var(--accent);
   padding: 10px 16px;
   border-radius: 20px;
   font-size: 13px;
   font-weight: bold;
 }
 
+/* ADMIN STATISTICS */
+
 .admin-stats-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 22px;
+  margin-top: 30px;
 }
 
 .admin-stat-card {
-  background: #ffffff;
+  background: var(--bg-card);
   padding: 28px;
   border-radius: 14px;
-  border: 1px solid #e5e7eb;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
-  transition: transform 0.2s ease;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .admin-stat-card:hover {
   transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.admin-stat-card h3 {
+  font-size: 16px;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
 }
 
 .admin-stat-card p {
-  color: #667085;
+  color: var(--text-secondary);
   font-size: 14px;
   margin-bottom: 15px;
 }
 
 .admin-stat-card h2 {
   font-size: 32px;
-  color: #172033;
+  color: var(--text-primary);
 }
 
+/* ADMIN SECTIONS */
 
-.admin-users-section {
+.admin-users-section,
+.admin-analytics-card,
+.admin-activity-section {
   margin-top: 40px;
-  background: #ffffff;
+  background: var(--bg-card);
   padding: 25px;
   border-radius: 14px;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
 }
 
 .admin-section-header {
@@ -296,53 +308,74 @@ footer p {
 
 .admin-section-header h2 {
   font-size: 22px;
-  color: #1e293b;
+  color: var(--text-primary);
 }
 
 .admin-section-header p {
-  color: #64748b;
+  color: var(--text-secondary);
   margin-top: 6px;
 }
 
 .admin-section-header span {
-  background: #eff6ff;
-  color: #2563eb;
+  background: var(--accent-soft);
+  color: var(--accent);
   padding: 8px 14px;
   border-radius: 20px;
   font-weight: 600;
 }
 
+/* ADMIN TABLES */
+
 .admin-table-wrapper {
   width: 100%;
   overflow-x: auto;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
 }
 
 .admin-users-table {
   width: 100%;
   border-collapse: collapse;
   min-width: 600px;
+  background: var(--bg-card);
 }
 
 .admin-users-table th,
 .admin-users-table td {
   padding: 15px;
   text-align: left;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid var(--border-color);
 }
 
 .admin-users-table th {
-  background: #f8fafc;
-  color: #64748b;
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
   font-size: 13px;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .admin-users-table td {
-  color: #334155;
+  color: var(--text-primary);
   font-size: 14px;
 }
 
+.admin-users-table tbody tr {
+  transition: background 0.2s ease;
+}
+
+.admin-users-table tbody tr:hover {
+  background: var(--accent-soft);
+}
+
+.admin-users-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* USER ROLES */
+
 .user-role {
+  display: inline-block;
   padding: 5px 10px;
   border-radius: 20px;
   font-size: 12px;
@@ -365,75 +398,7 @@ footer p {
   color: #15803d;
 }
 
-.admin-users-table tbody tr:hover {
-  background: #f8fafc;
-}
-
-.admin-view-btn {
-  padding: 8px 14px;
-  background: #2563eb;
-  color: white;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.admin-view-btn:hover {
-  background: #1d4ed8;
-}
-
-.admin-modal-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(15, 23, 42, 0.6);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 1000;
-  padding: 20px;
-}
-
-.admin-modal {
-  background: white;
-  width: 100%;
-  max-width: 450px;
-  border-radius: 14px;
-  padding: 25px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
-}
-
-.admin-modal-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 25px;
-}
-
-.admin-modal-header h2 {
-  color: #1e293b;
-  font-size: 22px;
-}
-
-.admin-modal-close {
-  border: none;
-  background: transparent;
-  font-size: 28px;
-  cursor: pointer;
-  color: #64748b;
-}
-
-.admin-modal-body p {
-  padding: 12px 0;
-  border-bottom: 1px solid #e5e7eb;
-  color: #475569;
-  overflow-wrap: anywhere;
-}
-
-.admin-modal-body strong {
-  color: #1e293b;
-}
+/* USER STATUS */
 
 .user-status {
   display: inline-block;
@@ -451,6 +416,24 @@ footer p {
 .user-status.blocked {
   background: #fee2e2;
   color: #991b1b;
+}
+
+/* ADMIN BUTTONS */
+
+.admin-view-btn {
+  padding: 8px 14px;
+  background: var(--accent);
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background 0.2s ease;
+}
+
+.admin-view-btn:hover {
+  background: var(--accent-hover);
 }
 
 .admin-status-btn {
@@ -473,34 +456,6 @@ footer p {
   background: #fecaca;
 }
 
-.admin-pagination {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-  margin-top: 20px;
-  flex-wrap: wrap;
-}
-
-.admin-pagination > div {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.admin-pagination button {
-  padding: 8px 14px;
-  border: 1px solid #ddd;
-  border-radius: 6px;
-  background: white;
-  cursor: pointer;
-}
-
-.admin-pagination button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
 .admin-delete-btn {
   padding: 7px 13px;
   border: none;
@@ -515,20 +470,158 @@ footer p {
   background: #fecaca;
 }
 
+/* ADMIN PAGINATION */
+
+.admin-pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+  color: var(--text-secondary);
+}
+
+.admin-pagination > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.admin-pagination button {
+  padding: 8px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background: var(--bg-card);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.admin-pagination button:not(:disabled):hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.admin-pagination button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   ADMIN MODAL
+========================================= */
+
+.admin-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.admin-modal {
+  background: var(--bg-card);
+  color: var(--text-primary);
+  width: 100%;
+  max-width: 450px;
+  max-height: 85vh;
+  overflow-y: auto;
+  border-radius: 14px;
+  padding: 25px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+}
+
+.admin-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.admin-modal-header h2 {
+  color: var(--text-primary);
+  font-size: 22px;
+}
+
+.admin-modal-close {
+  border: none;
+  background: transparent;
+  font-size: 28px;
+  cursor: pointer;
+  color: var(--text-secondary);
+}
+
+.admin-modal-body p {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.admin-modal-body strong {
+  color: var(--text-primary);
+}
+
+/* =========================================
+   ADMIN JOBS PAGE
+========================================= */
+
+.admin-jobs-page {
+  min-height: 100vh;
+  padding: 40px 6%;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+.admin-jobs-page .admin-header {
+  background: var(--bg-card);
+  padding: 28px;
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  margin-bottom: 25px;
+}
+
+.admin-jobs-page .admin-header h1 {
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.admin-jobs-page .admin-header span {
+  background: var(--accent-soft);
+  color: var(--accent);
+  padding: 10px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
 .admin-job-filters {
   display: flex;
   gap: 12px;
   margin: 20px 0;
   flex-wrap: wrap;
+  background: var(--bg-card);
+  padding: 18px;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
 }
 
 .admin-job-filters input,
 .admin-job-filters select {
+  min-height: 44px;
   padding: 11px 14px;
-  border: 1px solid #ddd;
+  border: 1px solid var(--border-color);
   border-radius: 7px;
   font-size: 14px;
   outline: none;
+  background: var(--input-bg);
+  color: var(--text-primary);
 }
 
 .admin-job-filters input {
@@ -538,8 +631,57 @@ footer p {
 
 .admin-job-filters input:focus,
 .admin-job-filters select:focus {
-  border-color: #2563eb;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
 }
+
+.admin-jobs-page .admin-table-wrapper {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+}
+
+.admin-jobs-page .admin-users-table {
+  min-width: 1050px;
+}
+
+.admin-jobs-page .admin-users-table th {
+  padding: 17px 15px;
+}
+
+.admin-jobs-page .admin-users-table td {
+  padding: 16px 15px;
+  vertical-align: middle;
+}
+
+.admin-jobs-page .admin-users-table td button {
+  margin: 5px 4px 5px 0;
+  white-space: nowrap;
+}
+
+.admin-jobs-page .admin-delete-btn {
+  padding: 8px 13px;
+}
+
+.admin-jobs-page .admin-pagination {
+  background: var(--bg-card);
+  padding: 18px;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  margin-top: 18px;
+  font-size: 14px;
+}
+
+.admin-jobs-page > p {
+  background: var(--bg-card);
+  padding: 25px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+}
+
+/* JOB STATUS */
 
 .admin-job-status {
   display: inline-block;
@@ -562,7 +704,7 @@ footer p {
 
 .admin-action-message {
   color: #166534;
-  background-color: #dcfce7;
+  background: #dcfce7;
   border: 1px solid #86efac;
   padding: 12px 16px;
   margin: 12px 0;
@@ -570,215 +712,9 @@ footer p {
   font-weight: 600;
 }
 
-
-/* ADMIN JOBS PAGE */
-
-
-.admin-jobs-page {
-  min-height: 100vh;
-  padding: 40px 6%;
-  background: #f7f8fc;
-}
-
-.admin-jobs-page .admin-header {
-  background: #ffffff;
-  padding: 28px;
-  border: 1px solid #e5e7eb;
-  border-radius: 14px;
-  margin-bottom: 25px;
-}
-
-.admin-jobs-page .admin-header h1 {
-  font-size: 30px;
-  font-weight: 700;
-}
-
-.admin-jobs-page .admin-header span {
-  background: #eeedff;
-  color: #635bff;
-  padding: 10px 16px;
-  border-radius: 20px;
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.admin-jobs-page .admin-job-filters {
-  background: #ffffff;
-  padding: 18px;
-  border: 1px solid #e5e7eb;
-  border-radius: 12px;
-  margin-bottom: 22px;
-}
-
-.admin-jobs-page .admin-job-filters input,
-.admin-jobs-page .admin-job-filters select {
-  min-height: 44px;
-  background: #ffffff;
-  color: #172033;
-}
-
-.admin-jobs-page .admin-job-filters input:focus,
-.admin-jobs-page .admin-job-filters select:focus {
-  border-color: #635bff;
-  box-shadow: 0 0 0 3px rgba(99, 91, 255, 0.1);
-}
-
-.admin-jobs-page .admin-table-wrapper {
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
-  border-radius: 12px;
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.03);
-}
-
-.admin-jobs-page .admin-users-table {
-  min-width: 1050px;
-}
-
-.admin-jobs-page .admin-users-table th {
-  padding: 17px 15px;
-  background: #f8fafc;
-  white-space: nowrap;
-}
-
-.admin-jobs-page .admin-users-table td {
-  padding: 16px 15px;
-  vertical-align: middle;
-}
-
-.admin-jobs-page .admin-users-table tbody tr {
-  transition: background 0.2s ease;
-}
-
-.admin-jobs-page .admin-users-table tbody tr:hover {
-  background: #f5f6ff;
-}
-
-.admin-jobs-page .admin-users-table td button {
-  margin: 5px 4px 5px 0;
-  white-space: nowrap;
-}
-
-.admin-jobs-page .admin-view-btn {
-  background: #635bff;
-}
-
-.admin-jobs-page .admin-view-btn:hover {
-  background: #5148e5;
-}
-
-.admin-jobs-page .admin-delete-btn {
-  padding: 8px 13px;
-}
-
-.admin-jobs-page .admin-pagination {
-  background: #ffffff;
-  padding: 18px;
-  border: 1px solid #e5e7eb;
-  border-radius: 12px;
-  margin-top: 18px;
-  color: #64748b;
-  font-size: 14px;
-}
-
-.admin-jobs-page .admin-pagination button {
-  color: #334155;
-  transition: 0.2s ease;
-}
-
-.admin-jobs-page .admin-pagination button:not(:disabled):hover {
-  background: #eeedff;
-  border-color: #635bff;
-  color: #635bff;
-}
-
-/* Job details modal */
-
-.admin-jobs-page .admin-modal {
-  max-width: 600px;
-  max-height: 85vh;
-  overflow-y: auto;
-}
-
-.admin-jobs-page .admin-modal-body {
-  line-height: 1.6;
-}
-
-.admin-jobs-page .admin-modal-body p {
-  overflow-wrap: anywhere;
-}
-
-.admin-jobs-page .admin-modal-body p:last-child {
-  border-bottom: none;
-}
-
-/* Empty and loading states */
-
-.admin-jobs-page > p {
-  background: #ffffff;
-  padding: 25px;
-  border-radius: 12px;
-  border: 1px solid #e5e7eb;
-  color: #64748b;
-}
-
-/* Responsive layout */
-
-@media (max-width: 768px) {
-  .admin-jobs-page {
-    padding: 25px 4%;
-  }
-
-  .admin-jobs-page .admin-header {
-    padding: 20px;
-  }
-
-  .admin-jobs-page .admin-header h1 {
-    font-size: 24px;
-  }
-
-  .admin-jobs-page .admin-job-filters {
-    flex-direction: column;
-  }
-
-  .admin-jobs-page .admin-job-filters input,
-  .admin-jobs-page .admin-job-filters select {
-    width: 100%;
-    min-width: 0;
-  }
-
-  .admin-jobs-page .admin-pagination {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .admin-jobs-page .admin-pagination > div {
-    width: 100%;
-    justify-content: space-between;
-    flex-wrap: wrap;
-  }
-
-  .admin-jobs-page .admin-modal {
-    padding: 18px;
-    max-height: 90vh;
-  }
-}
-
-@media (max-width: 480px) {
-  .admin-jobs-page {
-    padding: 18px 3%;
-  }
-
-  .admin-jobs-page .admin-header h1 {
-    font-size: 21px;
-  }
-
-  .admin-jobs-page .admin-header span {
-    font-size: 12px;
-  }
-}
-
-
-/* ADMIN DASHBOARD ANALYTICS */
+/* =========================================
+   ADMIN ANALYTICS
+========================================= */
 
 .admin-analytics-grid {
   display: grid;
@@ -788,11 +724,7 @@ footer p {
 }
 
 .admin-analytics-card {
-  background: #ffffff;
   padding: 25px;
-  border: 1px solid #e5e7eb;
-  border-radius: 14px;
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.03);
 }
 
 .admin-analytics-header {
@@ -805,13 +737,13 @@ footer p {
 
 .admin-analytics-header h2 {
   font-size: 19px;
-  color: #172033;
+  color: var(--text-primary);
 }
 
 .admin-analytics-header span {
   font-size: 12px;
-  color: #635bff;
-  background: #eeedff;
+  color: var(--accent);
+  background: var(--accent-soft);
   padding: 7px 11px;
   border-radius: 20px;
   white-space: nowrap;
@@ -831,17 +763,17 @@ footer p {
   align-items: center;
   margin-bottom: 9px;
   font-size: 14px;
-  color: #475569;
+  color: var(--text-secondary);
 }
 
 .analytics-bar-info strong {
-  color: #172033;
+  color: var(--text-primary);
 }
 
 .analytics-bar-track {
   height: 10px;
   width: 100%;
-  background: #f1f5f9;
+  background: var(--bg-secondary);
   border-radius: 20px;
   overflow: hidden;
 }
@@ -880,32 +812,13 @@ footer p {
   background: #16a34a;
 }
 
-@media (max-width: 768px) {
-  .admin-analytics-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .admin-analytics-card {
-    padding: 20px;
-  }
-}
-
-@media (max-width: 480px) {
-  .admin-analytics-header {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-}
-
-/* ADMIN ACTIVITY LOGS */
+/* =========================================
+   ADMIN ACTIVITY LOGS
+========================================= */
 
 .admin-activity-section {
-  background: #ffffff;
   padding: 25px;
   margin-top: 25px;
-  border: 1px solid #e5e7eb;
-  border-radius: 14px;
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.03);
 }
 
 .admin-activity-list {
@@ -920,25 +833,25 @@ footer p {
   align-items: center;
   gap: 20px;
   padding: 16px;
-  background: #f8fafc;
-  border: 1px solid #e5e7eb;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
   border-radius: 10px;
 }
 
 .admin-activity-details h3 {
   font-size: 14px;
-  color: #172033;
+  color: var(--text-primary);
   margin: 10px 0 6px;
 }
 
 .admin-activity-details p {
   font-size: 12px;
-  color: #64748b;
+  color: var(--text-secondary);
 }
 
 .admin-activity-date {
   font-size: 12px;
-  color: #64748b;
+  color: var(--text-secondary);
   white-space: nowrap;
 }
 
@@ -948,8 +861,8 @@ footer p {
   border-radius: 6px;
   font-size: 11px;
   font-weight: 700;
-  background: #e0e7ff;
-  color: #4338ca;
+  background: var(--accent-soft);
+  color: var(--accent);
 }
 
 .activity-badge.user_blocked,
@@ -965,200 +878,9 @@ footer p {
   color: #15803d;
 }
 
-@media (max-width: 600px) {
-  .admin-activity-section {
-    padding: 16px;
-  }
-
-  .admin-activity-item {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .admin-activity-date {
-    white-space: normal;
-  }
-}
-
-/* Theme Toggle Button */
-.theme-toggle {
-  padding: 10px 16px;
-  border: 1px solid #d1d5db;
-  border-radius: 8px;
-  background: transparent;
-  color: inherit;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.3s ease;
-}
-
-.theme-toggle:hover {
-  background: rgba(128, 128, 128, 0.15);
-}
-
-/* Admin Dashboard and Admin Jobs backgrounds */
-:root[data-theme="dark"] .admin-dashboard,
-:root[data-theme="dark"] .admin-jobs-page {
-  background: var(--bg-primary);
-  color: var(--text-primary);
-}
-
-/* Dashboard and Jobs headers */
-:root[data-theme="dark"] .admin-header,
-:root[data-theme="dark"] .admin-jobs-page .admin-header {
-  background: var(--bg-card);
-  border-color: var(--border-color);
-}
-
-:root[data-theme="dark"] .admin-header h1,
-:root[data-theme="dark"] .admin-header p {
-  color: var(--text-primary);
-}
-
-/* Dashboard statistics */
-:root[data-theme="dark"] .admin-stat-card {
-  background: var(--bg-card);
-  border-color: var(--border-color);
-}
-
-:root[data-theme="dark"] .admin-stat-card h2,
-:root[data-theme="dark"] .admin-stat-card h3,
-:root[data-theme="dark"] .admin-stat-card p {
-  color: var(--text-primary);
-}
-
-/* Dashboard sections */
-:root[data-theme="dark"] .admin-users-section,
-:root[data-theme="dark"] .admin-analytics-card,
-:root[data-theme="dark"] .admin-activity-section {
-  background: var(--bg-card);
-  border-color: var(--border-color);
-}
-
-:root[data-theme="dark"] .admin-section-header h2,
-:root[data-theme="dark"] .admin-analytics-header h2 {
-  color: var(--text-primary);
-}
-
-:root[data-theme="dark"] .admin-section-header p {
-  color: var(--text-secondary);
-}
-
-/* Tables */
-:root[data-theme="dark"] .admin-table-wrapper {
-  background: var(--bg-card);
-  border-color: var(--border-color);
-}
-
-:root[data-theme="dark"] .admin-users-table {
-  background: var(--bg-card);
-  color: var(--text-primary);
-}
-
-:root[data-theme="dark"] .admin-users-table th {
-  background: #263449;
-  color: #cbd5e1;
-  border-color: var(--border-color);
-}
-
-:root[data-theme="dark"] .admin-users-table td {
-  background: var(--bg-card);
-  color: var(--text-primary);
-  border-color: var(--border-color);
-}
-
-:root[data-theme="dark"] .admin-users-table tbody tr:hover,
-:root[data-theme="dark"] .admin-jobs-page .admin-users-table tbody tr:hover {
-  background: #263449;
-}
-
-:root[data-theme="dark"] .admin-jobs-page .admin-users-table tbody tr:hover td {
-  background: #263449;
-}
-
-/* Search and filters */
-:root[data-theme="dark"] .admin-job-filters {
-  background: var(--bg-card);
-  border-color: var(--border-color);
-}
-
-:root[data-theme="dark"] .admin-job-filters input,
-:root[data-theme="dark"] .admin-job-filters select {
-  background: var(--input-bg);
-  color: var(--text-primary);
-  border-color: var(--border-color);
-}
-
-/* Pagination */
-:root[data-theme="dark"] .admin-pagination {
-  background: var(--bg-card);
-  color: var(--text-secondary);
-  border-color: var(--border-color);
-}
-
-:root[data-theme="dark"] .admin-pagination button {
-  background: #263449;
-  color: var(--text-primary);
-  border-color: var(--border-color);
-}
-
-/* Modals */
-:root[data-theme="dark"] .admin-modal {
-  background: var(--bg-card);
-  color: var(--text-primary);
-}
-
-:root[data-theme="dark"] .admin-modal-header h2,
-:root[data-theme="dark"] .admin-modal-body strong {
-  color: var(--text-primary);
-}
-
-:root[data-theme="dark"] .admin-modal-body p {
-  color: var(--text-secondary);
-  border-color: var(--border-color);
-}
-
-/* Activity logs */
-:root[data-theme="dark"] .admin-activity-item {
-  background: #263449;
-  border-color: var(--border-color);
-}
-
-:root[data-theme="dark"] .admin-activity-details h3,
-:root[data-theme="dark"] .analytics-bar-info strong {
-  color: var(--text-primary);
-}
-
-:root[data-theme="dark"] .admin-activity-details p,
-:root[data-theme="dark"] .admin-activity-date,
-:root[data-theme="dark"] .analytics-bar-info {
-  color: var(--text-secondary);
-}
-
-/* Analytics */
-:root[data-theme="dark"] .analytics-bar-track {
-  background: #334155;
-}
-
-/* Empty states */
-:root[data-theme="dark"] .admin-jobs-page > p {
-  background: var(--bg-card);
-  color: var(--text-secondary);
-  border-color: var(--border-color);
-}
-
-/* Job details and labels */
-:root[data-theme="dark"] .admin-jobs-page .admin-header span {
-  background: #312e59;
-  color: #c4b5fd;
-}
-
-
-/* =====================================
-   HIRELY AUTHENTICATION PAGES
-===================================== */
+/* =========================================
+   AUTHENTICATION PAGES
+========================================= */
 
 .auth-page {
   min-height: 100vh;
@@ -1169,7 +891,7 @@ footer p {
   flex-direction: column;
   justify-content: center;
   padding: 100px 8% 35px;
-  background: #0b1020;
+  background: #111b15;
   color: #f8fafc;
 }
 
@@ -1184,7 +906,7 @@ footer p {
 .auth-decoration-one {
   width: 400px;
   height: 400px;
-  background: rgba(99, 91, 255, 0.22);
+  background: rgba(71, 116, 92, 0.3);
   top: -150px;
   left: -100px;
 }
@@ -1192,7 +914,7 @@ footer p {
 .auth-decoration-two {
   width: 350px;
   height: 350px;
-  background: rgba(14, 165, 233, 0.13);
+  background: rgba(139, 185, 154, 0.16);
   bottom: -150px;
   right: -80px;
 }
@@ -1209,7 +931,7 @@ footer p {
 }
 
 .auth-brand span {
-  color: #8b83ff;
+  color: #a5cdb0;
 }
 
 .auth-layout {
@@ -1228,7 +950,7 @@ footer p {
 
 .auth-eyebrow,
 .auth-card-label {
-  color: #a49eff;
+  color: #a5cdb0;
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 2px;
@@ -1243,7 +965,7 @@ footer p {
 }
 
 .auth-info h1 span {
-  background: linear-gradient(90deg, #a49eff, #67c7ff);
+  background: linear-gradient(90deg, #a5cdb0, #d1e9d8);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -1251,7 +973,7 @@ footer p {
 
 .auth-info > p {
   max-width: 460px;
-  color: #a5b0c4;
+  color: #a5b0a8;
   font-size: 16px;
   line-height: 1.8;
 }
@@ -1261,7 +983,7 @@ footer p {
   flex-direction: column;
   gap: 18px;
   margin-top: 35px;
-  color: #dce4f3;
+  color: #dce4dc;
   font-size: 14px;
 }
 
@@ -1271,23 +993,21 @@ footer p {
   gap: 10px;
 }
 
-.auth-feature-list div::first-letter {
-  color: #8b83ff;
-}
-
 .auth-info-footer {
   margin-top: 55px;
   padding-top: 20px;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
-  color: #71809a;
+  color: #849087;
   font-size: 13px;
 }
+
+/* AUTH CARD */
 
 .auth-card {
   width: 100%;
   padding: 38px;
   border-radius: 22px;
-  background: rgba(24, 32, 55, 0.82);
+  background: rgba(32, 45, 36, 0.88);
   border: 1px solid rgba(255, 255, 255, 0.12);
   box-shadow: 0 25px 80px rgba(0, 0, 0, 0.3);
   backdrop-filter: blur(20px);
@@ -1312,8 +1032,8 @@ footer p {
   display: grid;
   place-items: center;
   border-radius: 13px;
-  background: rgba(99, 91, 255, 0.2);
-  color: #aaa4ff;
+  background: rgba(139, 185, 154, 0.2);
+  color: #b9dfc4;
   font-size: 24px;
   margin-bottom: 25px;
 }
@@ -1326,7 +1046,7 @@ footer p {
 }
 
 .auth-subtitle {
-  color: #94a3b8;
+  color: #a5b0a8;
   font-size: 13px;
   line-height: 1.6;
   margin-bottom: 28px;
@@ -1338,7 +1058,7 @@ footer p {
 
 .auth-field label {
   display: block;
-  color: #dce4f3;
+  color: #dce4dc;
   font-size: 13px;
   font-weight: 600;
   margin-bottom: 9px;
@@ -1348,22 +1068,22 @@ footer p {
   width: 100%;
   min-height: 48px;
   padding: 13px 14px;
-  border: 1px solid #34415c;
+  border: 1px solid #45594a;
   border-radius: 9px;
   outline: none;
-  background: #111a30;
+  background: #17241b;
   color: #ffffff;
   font-size: 14px;
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .auth-field input::placeholder {
-  color: #71809a;
+  color: #849087;
 }
 
 .auth-field input:focus {
-  border-color: #827aff;
-  box-shadow: 0 0 0 3px rgba(99, 91, 255, 0.17);
+  border-color: #8bb99a;
+  box-shadow: 0 0 0 3px rgba(139, 185, 154, 0.17);
 }
 
 .auth-password-wrapper {
@@ -1381,7 +1101,7 @@ footer p {
   transform: translateY(-50%);
   padding: 7px;
   background: transparent;
-  color: #a49eff;
+  color: #a5cdb0;
   font-size: 12px;
   font-weight: 700;
 }
@@ -1399,7 +1119,7 @@ footer p {
   gap: 12px;
   margin-top: 10px;
   border-radius: 9px;
-  background: linear-gradient(100deg, #635bff, #827aff);
+  background: linear-gradient(100deg, #47745c, #639477);
   color: #ffffff;
   font-size: 14px;
   font-weight: 700;
@@ -1408,7 +1128,7 @@ footer p {
 
 .auth-submit:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 10px 25px rgba(99, 91, 255, 0.3);
+  box-shadow: 0 10px 25px rgba(71, 116, 92, 0.3);
 }
 
 .auth-submit:disabled {
@@ -1447,12 +1167,12 @@ footer p {
   flex-wrap: wrap;
   gap: 5px;
   margin-top: 25px;
-  color: #94a3b8;
+  color: #a5b0a8;
   font-size: 13px;
 }
 
 .auth-switch a {
-  color: #a49eff;
+  color: #a5cdb0;
   text-decoration: none;
   font-weight: 700;
 }
@@ -1466,7 +1186,7 @@ footer p {
   display: block;
   width: fit-content;
   margin: 22px auto 0;
-  color: #71809a;
+  color: #849087;
   font-size: 12px;
   text-decoration: none;
   transition: color 0.2s;
@@ -1475,11 +1195,99 @@ footer p {
 .auth-copyright {
   text-align: center;
   margin-top: 45px;
-  color: #64748b;
+  color: #849087;
   font-size: 11px;
 }
 
-/* Authentication responsive design */
+/* =========================================
+   DARK MODE — ADMIN COMPATIBILITY
+========================================= */
+
+:root[data-theme="dark"] .admin-dashboard,
+:root[data-theme="dark"] .admin-jobs-page {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+:root[data-theme="dark"] .admin-header,
+:root[data-theme="dark"] .admin-jobs-page .admin-header {
+  background: var(--bg-card);
+  border-color: var(--border-color);
+}
+
+:root[data-theme="dark"] .admin-stat-card,
+:root[data-theme="dark"] .admin-users-section,
+:root[data-theme="dark"] .admin-analytics-card,
+:root[data-theme="dark"] .admin-activity-section {
+  background: var(--bg-card);
+  border-color: var(--border-color);
+}
+
+:root[data-theme="dark"] .admin-users-table th {
+  background: #303b32;
+  color: #cbd5ce;
+}
+
+:root[data-theme="dark"] .admin-users-table td {
+  background: var(--bg-card);
+  color: var(--text-primary);
+}
+
+:root[data-theme="dark"] .admin-users-table tbody tr:hover td {
+  background: #303b32;
+}
+
+:root[data-theme="dark"] .admin-modal {
+  background: var(--bg-card);
+  color: var(--text-primary);
+}
+
+:root[data-theme="dark"] .admin-job-filters {
+  background: var(--bg-card);
+  border-color: var(--border-color);
+}
+
+:root[data-theme="dark"] .admin-job-filters input,
+:root[data-theme="dark"] .admin-job-filters select {
+  background: var(--input-bg);
+  color: var(--text-primary);
+  border-color: var(--border-color);
+}
+
+:root[data-theme="dark"] .admin-pagination {
+  background: var(--bg-card);
+  border-color: var(--border-color);
+}
+
+:root[data-theme="dark"] .admin-pagination button {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  border-color: var(--border-color);
+}
+
+:root[data-theme="dark"] .admin-activity-item {
+  background: var(--bg-secondary);
+  border-color: var(--border-color);
+}
+
+:root[data-theme="dark"] .admin-activity-details h3,
+:root[data-theme="dark"] .analytics-bar-info strong {
+  color: var(--text-primary);
+}
+
+:root[data-theme="dark"] .admin-activity-details p,
+:root[data-theme="dark"] .admin-activity-date,
+:root[data-theme="dark"] .analytics-bar-info {
+  color: var(--text-secondary);
+}
+
+:root[data-theme="dark"] .analytics-bar-track {
+  background: #3a463d;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
 
 @media (max-width: 900px) {
   .auth-page {
@@ -1513,6 +1321,106 @@ footer p {
   .auth-info-footer {
     display: none;
   }
+
+  .admin-analytics-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    padding: 15px 5%;
+    height: auto;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .hero {
+    padding: 55px 5%;
+  }
+
+  .admin-dashboard {
+    padding: 30px 4%;
+  }
+
+  .admin-jobs-page {
+    padding: 25px 4%;
+  }
+
+  .admin-jobs-page .admin-header {
+    padding: 20px;
+  }
+
+  .admin-jobs-page .admin-header h1 {
+    font-size: 24px;
+  }
+
+  .admin-jobs-page .admin-job-filters {
+    flex-direction: column;
+  }
+
+  .admin-jobs-page .admin-job-filters input,
+  .admin-jobs-page .admin-job-filters select {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .admin-pagination {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .admin-pagination > div {
+    width: 100%;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+
+  .admin-modal {
+    padding: 18px;
+    max-height: 90vh;
+  }
+
+  .admin-analytics-card {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero h1 {
+    font-size: 38px;
+  }
+
+  .search-box {
+    flex-direction: column;
+  }
+
+  .stats {
+    gap: 30px;
+  }
+
+  .admin-activity-section {
+    padding: 16px;
+  }
+
+  .admin-activity-item {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .admin-activity-date {
+    white-space: normal;
+  }
+
+  .admin-analytics-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
 }
 
 @media (max-width: 480px) {
@@ -1545,5 +1453,48 @@ footer p {
 
   .auth-copyright {
     margin-top: 30px;
+  }
+
+  .admin-dashboard {
+    padding: 22px 4%;
+  }
+
+  .admin-header h1 {
+    font-size: 25px;
+  }
+
+  .admin-users-section {
+    padding: 16px;
+  }
+
+  .admin-section-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .admin-jobs-page {
+    padding: 18px 3%;
+  }
+
+  .admin-jobs-page .admin-header h1 {
+    font-size: 21px;
+  }
+
+  .admin-jobs-page .admin-header span {
+    font-size: 12px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }
